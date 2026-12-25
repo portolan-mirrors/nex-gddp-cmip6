@@ -4,8 +4,7 @@
 
 ## tasmin traps
 
-- The monthly SSP5-8.5 series lacks 2093 (all three statistics).
-- Absent dates in `tasmin-daily-giss-e2-1-g-historical` (1), `tasmin-monthly-ensemble-median-ssp585` (12), `tasmin-monthly-ensemble-p10-ssp585` (12), `tasmin-monthly-ensemble-p90-ssp585` (12); each item lists them in `nexgddp:missing`.
+- Absent dates in `tasmin-daily-giss-e2-1-g-historical` (1 day), `tasmin-monthly-ensemble-median-ssp585` (all of 2093), `tasmin-monthly-ensemble-p10-ssp585` (all of 2093), `tasmin-monthly-ensemble-p90-ssp585` (all of 2093); each item lists them in `nexgddp:missing`.
 
 ## Recipe: one GFDL-CM4 day in degC
 

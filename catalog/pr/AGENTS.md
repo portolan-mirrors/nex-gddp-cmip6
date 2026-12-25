@@ -5,7 +5,7 @@
 ## pr traps
 
 - Daily `pr` is kg m-2 s-1 (x 86400 = mm/day); the monthly ensemble COGs are mm per month (measured).
-- Absent dates in `pr-daily-gfdl-cm4-historical` (3); each item lists them in `nexgddp:missing`.
+- Absent dates in `pr-daily-gfdl-cm4-historical` (3 days); each item lists them in `nexgddp:missing`.
 
 ## Recipe: one GFDL-CM4 day in mm/day
 

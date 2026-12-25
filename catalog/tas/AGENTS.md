@@ -4,8 +4,7 @@
 
 ## tas traps
 
-- The monthly SSP5-8.5 series lacks 2096 (all three statistics).
-- Absent dates in `tas-monthly-ensemble-median-ssp585` (12), `tas-monthly-ensemble-p10-ssp585` (12), `tas-monthly-ensemble-p90-ssp585` (12); each item lists them in `nexgddp:missing`.
+- Absent dates in `tas-monthly-ensemble-median-ssp585` (all of 2096), `tas-monthly-ensemble-p10-ssp585` (all of 2096), `tas-monthly-ensemble-p90-ssp585` (all of 2096); each item lists them in `nexgddp:missing`.
 
 ## Recipe: one GFDL-CM4 day in degC
 

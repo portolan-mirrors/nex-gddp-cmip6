@@ -898,7 +898,7 @@ def build(from_published: bool = False) -> dict:
     save_stamps(stamp)
     root = root_catalog(spec_all, summary, max(s["updated"] for s in stamp.values()))
     (CATALOG / "README.md").write_text(docs.root_readme(spec_all, summary, parts, ncs))
-    (CATALOG / "AGENTS.md").write_text(docs.root_agents(spec_all, summary))
+    (CATALOG / "AGENTS.md").write_text(docs.root_agents(spec_all, summary, vintage(list(parts.values()))))
     write_json(CATALOG / "catalog.json", root)
     if summary["cogs"] != len(cogs):
         raise SystemExit(f"indexed {summary['cogs']} COGs, the state lists {len(cogs)}")

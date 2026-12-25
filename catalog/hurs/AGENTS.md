@@ -5,7 +5,7 @@
 ## hurs traps
 
 - `hurs` and `huss` are separate files: do not assume one can be recomputed exactly from the other and `tas`.
-- Absent dates in `hurs-daily-giss-e2-1-g-historical` (6); each item lists them in `nexgddp:missing`.
+- Absent dates in `hurs-daily-giss-e2-1-g-historical` (6 days); each item lists them in `nexgddp:missing`.
 
 ## Recipe: one GFDL-CM4 day in %
 

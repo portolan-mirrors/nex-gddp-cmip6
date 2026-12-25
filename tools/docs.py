@@ -145,6 +145,19 @@ CONVERT = {"pr": ("band * 86400", "mm/day"), "tas": ("band - 273.15", "degC"),
            "huss": ("band * 1000", "g/kg")}
 
 
+def gap_text(p) -> str:
+    """How many dates a partition lacks, naming the years it lacks entirely."""
+    gaps = p.gaps()
+    if p.kind == "daily":
+        return f"{len(gaps)} day{'s' if len(gaps) != 1 else ''}"
+    whole = sorted({g[:4] for g in gaps if sum(x[:4] == g[:4] for x in gaps) == 12})
+    rest = len(gaps) - 12 * len(whole)
+    parts = [f"all of {', '.join(whole)}"] if whole else []
+    if rest:
+        parts.append(f"{rest} other month{'s' if rest != 1 else ''}")
+    return "; ".join(parts)
+
+
 def collection_agents(var, spec, parts, defs, coll) -> str:
     c = coll["id"]
     ex = example_part(var, parts)
@@ -159,7 +172,7 @@ def collection_agents(var, spec, parts, defs, coll) -> str:
         *[f"- {n}" for n in spec.get("notes", [])],
     ]
     if gapped:
-        lines.append("- Absent dates in " + ", ".join(f"`{p.id}` ({len(p.gaps())})" for p in gapped)
+        lines.append("- Absent dates in " + ", ".join(f"`{p.id}` ({gap_text(p)})" for p in gapped)
                      + "; each item lists them in `nexgddp:missing`.")
     else:
         lines.append(f"- No {var} partition has an absent date.")
@@ -297,7 +310,7 @@ def root_readme(spec_all, summary, parts, ncs) -> str:
     ])
 
 
-def root_agents(spec_all, summary) -> str:
+def root_agents(spec_all, summary, vintage) -> str:
     lines = [
         "# Agent guide: NEX-GDDP-CMIP6", "",
         f"{fmt(summary['cogs'])} COGs, all in `{COG_HTTPS}`, linked in place. Item JSON exists "
@@ -340,6 +353,8 @@ def root_agents(spec_all, summary) -> str:
         "`365_day` (no 29 February; band numbers count that calendar).",
         "",
         "## Traps", "",
+        "- Daily COGs and index rows follow the 365-day calendar: no year has a 29 February, "
+        "and `nexgddp:missing` does not list it.",
         "- Only GFDL-CM4 and GISS-E2-1-G have daily COGs. Do not report results as a CMIP6 "
         "ensemble.",
         "- The monthly `ensemble-*` COGs are not statistics of these two models: measured for "
@@ -355,6 +370,6 @@ def root_agents(spec_all, summary) -> str:
         "",
         "Provenance: CMIP6 model runs, bias-corrected and spatially disaggregated by NASA NEX "
         "(Thrasher et al. 2022), written as NetCDF v1.0 and cut into COGs by NASA (S3 dates of the COGs: "
-        "October 2022). Each collection's AGENTS.md adds its own traps.", "",
+        f"{vintage}). Each collection's AGENTS.md adds its own traps.", "",
     ]
     return "\n".join(lines)

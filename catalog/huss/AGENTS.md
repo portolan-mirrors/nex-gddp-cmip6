@@ -5,7 +5,7 @@
 ## huss traps
 
 - Unit `1` is kg/kg; multiply by 1000 for g/kg.
-- Absent dates in `huss-daily-giss-e2-1-g-historical` (8); each item lists them in `nexgddp:missing`.
+- Absent dates in `huss-daily-giss-e2-1-g-historical` (8 days); each item lists them in `nexgddp:missing`.
 
 ## Recipe: one GFDL-CM4 day in g/kg
 

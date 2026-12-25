@@ -5,7 +5,7 @@
 ## sfcWind traps
 
 - The CMIP6 name is `sfcWind`, the collection id `sfcwind`; file names and `nexgddp:variable` keep `sfcWind`.
-- Absent dates in `sfcwind-daily-giss-e2-1-g-historical` (29), `sfcwind-daily-giss-e2-1-g-ssp245` (1); each item lists them in `nexgddp:missing`.
+- Absent dates in `sfcwind-daily-giss-e2-1-g-historical` (29 days), `sfcwind-daily-giss-e2-1-g-ssp245` (1 day); each item lists them in `nexgddp:missing`.
 
 ## Recipe: one GFDL-CM4 day in m s-1
 

@@ -5,7 +5,7 @@
 ## tasmax traps
 
 - NASA publishes `tasmax`, `tasmin` and `tas` as separate variables; check `tasmin <= tas <= tasmax` before relying on it.
-- Absent dates in `tasmax-daily-giss-e2-1-g-historical` (1); each item lists them in `nexgddp:missing`.
+- Absent dates in `tasmax-daily-giss-e2-1-g-historical` (1 day); each item lists them in `nexgddp:missing`.
 
 ## Recipe: one GFDL-CM4 day in degC
 

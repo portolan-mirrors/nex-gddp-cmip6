@@ -38,6 +38,7 @@ LIMIT 3;
 
 ## Traps
 
+- Daily COGs and index rows follow the 365-day calendar: no year has a 29 February, and `nexgddp:missing` does not list it.
 - Only GFDL-CM4 and GISS-E2-1-G have daily COGs. Do not report results as a CMIP6 ensemble.
 - The monthly `ensemble-*` COGs are not statistics of these two models: measured for July 2000, the median differs from the two-model mean. NASA does not say which ensemble they summarise; their SSP series stop in 2099.
 - Daily COGs were cut from NetCDF v1.0. NASA has since published v1.1, v1.2 and v2.0 revisions of some files (`netcdf-<year>-v<version>` assets on the partition items); values can differ.

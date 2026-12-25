@@ -5,7 +5,7 @@
 ## rsds traps
 
 - A 24-hour mean, so polar-night cells are near zero for months.
-- Absent dates in `rsds-daily-giss-e2-1-g-ssp245` (6); each item lists them in `nexgddp:missing`.
+- Absent dates in `rsds-daily-giss-e2-1-g-ssp245` (6 days); each item lists them in `nexgddp:missing`.
 
 ## Recipe: one GFDL-CM4 day in W m-2
 

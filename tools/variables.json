@@ -253,9 +253,7 @@
     "tasmin",
     "warming-crossing-year"
    ],
-   "notes": [
-    "The monthly SSP5-8.5 series lacks 2096 (all three statistics)."
-   ]
+   "notes": []
   },
   "tasmax": {
    "long_name": "Daily Maximum Near-Surface Air Temperature",
@@ -355,9 +353,7 @@
     "tasmax",
     "warming-crossing-year"
    ],
-   "notes": [
-    "The monthly SSP5-8.5 series lacks 2093 (all three statistics)."
-   ]
+   "notes": []
   }
  }
 }
