@@ -375,13 +375,18 @@ def unpublished_assets(absent: list[tuple[str, int, str]], bucket: str,
     size and MD5 the metadata about to be published declares."""
     if not absent:
         return []
-    client = s3_client(aws_session(config), config)
+    try:
+        client = s3_client(aws_session(config), config)
+    except Exception as exc:  # noqa: BLE001 - no boto3, profile or credentials
+        return [f"cannot check the bucket at all ({exc})"]
     bad = []
     for key, size, digest in absent:
         try:
             head = client.head_object(Bucket=bucket, Key=key)
         except Exception as exc:  # noqa: BLE001 - missing or unreadable
-            bad.append(f"{key}: not readable in the bucket ({status_of(exc) or exc})")
+            status = status_of(exc)
+            why = "missing from the bucket" if status == 404 else f"could not be checked ({status or exc})"
+            bad.append(f"{key}: {why}")
             continue
         etag = head["ETag"].strip('"')
         remote = head.get("Metadata", {}).get("md5") or (None if is_multipart(etag) else etag)
@@ -548,9 +553,14 @@ def main() -> int:
     # be in the bucket exactly as declared, or new labels and checksums would
     # go out over old pixels.
     bad = unpublished_assets(absent_assets(ROOT / config["publish_dir"], prefix), bucket, config)
-    if bad:
-        print("refusing to publish metadata for files the bucket does not hold:",
-              file=sys.stderr)
+    if bad and not args.confirm:
+        print("note: a --confirm run would stop here; these assets are not in this "
+              "checkout and their bucket copies did not check out:")
+        for problem in bad:
+            print(f"  {problem}")
+    elif bad:
+        print("refusing to publish metadata for files the bucket does not hold "
+              "as declared:", file=sys.stderr)
         for problem in bad:
             print(f"  {problem}", file=sys.stderr)
         print("publish from the machine that built them (tools/make_overview.py).",

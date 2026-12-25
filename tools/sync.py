@@ -82,10 +82,12 @@ def main() -> int:
         subprocess.run([sys.executable, str(Path(__file__).with_name("make_thumbnail.py")), *rebuilt],
                        check=True)
     print(json.dumps(build_catalog.build()))
-    # The listings can equal the downloaded ones and the tree still be new:
-    # a run that published but failed before its commit leaves main behind
-    # the bucket. So the tracked tree decides, not the listing diff.
-    if not a.force and not rebuilt and not tracked_drift():
+    # State only when both are quiet: the listings equal the published
+    # state (else the bucket's catalog is behind them) and the rebuilt tree
+    # equals main (else a run that published but failed before its commit
+    # left main behind the bucket).
+    listings_same = all(x == (0, 0) for x in diff.values())
+    if not a.force and not rebuilt and listings_same and not tracked_drift():
         # The probe saw a change that touches nothing this catalog indexes
         # (say, a NetCDF index revised for another model). Keep the new probe
         # state so the next run does not see it again.
