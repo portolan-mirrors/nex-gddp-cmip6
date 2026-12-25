@@ -100,7 +100,7 @@
       ]
     }
   },
-  "updated": "2026-12-25T22:08:46Z",
+  "updated": "2026-12-25T22:39:21Z",
   "sci:doi": "10.7917/OFSG3345",
   "sci:citation": "Thrasher, B., Wang, W., Michaelis, A. & Nemani, R. (2021). NEX-GDDP-CMIP6. NASA Center for Climate Simulation. https://doi.org/10.7917/OFSG3345",
   "sci:publications": [
@@ -319,8 +319,8 @@
       "title": "Partition item index (stac-geoparquet)",
       "description": "The 15 partition items of this collection, one row each. Each row's `assets.data.href` is the COG index of that partition.",
       "table:row_count": 15,
-      "file:size": 1100487,
-      "file:checksum": "d50110faf7fcb16b07c26ac35bd8c2f0493a6e"
+      "file:size": 1100489,
+      "file:checksum": "d5011032310e0d9991ae5be51ba057a305bda9"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -427,8 +427,8 @@
           "color_hint": "152772"
         }
       ],
-      "file:size": 54456,
-      "file:checksum": "d5011089690390a77ee5cbf53a0b5f5d35ed65"
+      "file:checksum": "d5011089690390a77ee5cbf53a0b5f5d35ed65",
+      "file:size": 54456
     },
     "style-baseline": {
       "href": "./styles/baseline.json",
@@ -450,7 +450,7 @@
         "visual"
       ],
       "title": "Overview: Change in precipitation, 2070-2099 SSP5-8.5 relative to 1985-2014 (%)",
-      "description": "The 2070-2099 SSP5-8.5 mean of NASA's monthly ensemble-median pr COGs relative to their 1985-2014 historical mean, in percent; cells with a baseline below 0.1 mm/month are no data. Classed into 9 classes on the data's own 0.25 degree grid and stored as a uint8 COG (class 1 to 9, 0 is no data), so it is a picture of the data at full resolution. Read values from the linked COGs. Built by `tools/make_overview.py`.",
+      "description": "The 2070-2099 SSP5-8.5 mean of NASA's monthly ensemble-median pr COGs relative to their 1985-2014 historical mean, in percent; cells with a baseline at or below 0.1 mm/month are no data. Classed into 9 classes on the data's own 0.25 degree grid and stored as a uint8 COG (class 1 to 9, 0 is no data), so it is a picture of the data at full resolution. Read values from the linked COGs. Built by `tools/make_overview.py`.",
       "start_datetime": "1985-01-01T00:00:00Z",
       "end_datetime": "2099-12-31T23:59:59Z",
       "proj:code": "EPSG:4326",
@@ -536,8 +536,8 @@
           "color_hint": "015349"
         }
       ],
-      "file:size": 52057,
-      "file:checksum": "d501100b81f903e3d5a39e2d9bc6de7c6ec315"
+      "file:checksum": "d50110e829a2f20e1fef3d40083b24ef6cc7a2",
+      "file:size": 51775
     },
     "style-change": {
       "href": "./styles/change.json",

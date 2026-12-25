@@ -7,7 +7,7 @@
   "id": "nex-gddp-cmip6",
   "title": "NEX-GDDP-CMIP6 downscaled climate projections",
   "description": "A Portolan mirror of NASA's NEX-GDDP-CMIP6 COG subset on AWS: 1,633,105 COGs of nine daily variables at 0.25 degrees from two CMIP6 models (GFDL-CM4, GISS-E2-1-G), 1950-2100, historical, SSP2-4.5 and SSP5-8.5, with monthly ensemble statistics and the year 2 degrees of warming is crossed. Linked in place, with the NetCDF files they came from. CC0. Read the [agent guide](AGENTS.md) before you query.",
-  "updated": "2026-12-25T22:08:46Z",
+  "updated": "2026-12-25T22:39:21Z",
   "links": [
     {
       "rel": "root",

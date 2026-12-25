@@ -56,7 +56,7 @@ The 1985-2014 mean of NASA's monthly ensemble-median pr COGs (historical experim
 
 ### Change in precipitation, 2070-2099 SSP5-8.5 relative to 1985-2014 (%)
 
-The 2070-2099 SSP5-8.5 mean of NASA's monthly ensemble-median pr COGs relative to their 1985-2014 historical mean, in percent; cells with a baseline below 0.1 mm/month are no data. Asset `overview-change`, style `styles/change.json`.
+The 2070-2099 SSP5-8.5 mean of NASA's monthly ensemble-median pr COGs relative to their 1985-2014 historical mean, in percent; cells with a baseline at or below 0.1 mm/month are no data. Asset `overview-change`, style `styles/change.json`.
 
 | Class | Range | Colour |
 |---:|---|---|

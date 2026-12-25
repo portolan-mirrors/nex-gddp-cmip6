@@ -11,8 +11,9 @@ grid, so it is full resolution, not a coarse preview:
 
 Each is classed by the edges in ``tools/variables.json`` into a uint8 COG
 (class 1..N, 0 = no data) that carries its classes and colours, plus a float32
-copy under ``work/overviews/`` that the build measures. The source keys and
-ETags are recorded in ``work/overviews/<name>.json``; an overview whose
+copy under ``work/overviews/``. Each overview's record in the tracked
+``tools/overviews.json`` holds a digest of its source keys and ETags, its
+definition, and the size and MD5 of the COG it wrote; an overview whose
 sources and definition did not change is not rebuilt, and its name is
 not printed; tools/sync.py re-renders the thumbnails of the collections
 whose overview was rebuilt.
@@ -22,7 +23,6 @@ whose overview was rebuilt.
 from __future__ import annotations
 
 import argparse
-import json
 import subprocess
 import sys
 import tempfile
@@ -34,7 +34,8 @@ import pyarrow.parquet as pq
 import rasterio
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import CATALOG, COG_HTTPS, STATE, WORK, parse_cog, variables  # noqa: E402
+from common import (CATALOG, COG_HTTPS, CROSSING_EDGES, RECORDS, STATE, WORK,  # noqa: E402
+                    load_json, md5_multihash, parse_cog, save_json, sources_digest, variables)
 
 OUT = WORK / "overviews"
 PERIODS = {"baseline": ("historical", 1985, 2014), "future": ("ssp585", 2070, 2099)}
@@ -97,7 +98,18 @@ def write_cog(arr: np.ndarray, profile: dict, path: Path, dtype: str, nodata) ->
         aux.unlink()
 
 
-def build(var: str, spec: dict, cogs: list[dict], force: bool) -> list[str]:
+def file_fields(path: Path) -> dict:
+    import hashlib
+    h = hashlib.md5(path.read_bytes()).hexdigest()
+    return {"file:size": path.stat().st_size, "file:checksum": md5_multihash(h)}
+
+
+def core(rec: dict | None) -> dict | None:
+    """A record without the fields of the files it wrote."""
+    return None if rec is None else {k: v for k, v in rec.items() if k != "files"}
+
+
+def build(var: str, spec: dict, cogs: list[dict], force: bool, records: dict) -> list[str]:
     done = []
     base_rows = sources(cogs, var, *PERIODS["baseline"])
     jobs = [("baseline", spec["overview"]["baseline"], base_rows, None)]
@@ -106,13 +118,14 @@ def build(var: str, spec: dict, cogs: list[dict], force: bool) -> list[str]:
                      sources(cogs, var, *PERIODS["future"])))
     for kind, ov, rows, future in jobs:
         name = f"{var}-{kind}"
-        record = {"sources": {r["key"]: r["etag"] for r in rows + (future or [])},
+        srcs = rows + (future or [])
+        record = {"sources_digest": sources_digest(srcs), "n_sources": len(srcs),
+                  "ssp585_years": sorted({parse_cog(r["key"])["year"] for r in future or []}),
                   "spec": ov, "version": 1}
-        meta = OUT / f"{name}.json"
         target = CATALOG / var.lower() / f"overview-{kind}.tif"
         # An unchanged record means the published overview is current, even
         # when this checkout (a CI runner) does not hold the file.
-        if not force and meta.exists() and json.loads(meta.read_text()) == record:
+        if not force and core(records.get(name)) == record:
             continue
         base, profile = mean_of(rows)
         if future is None:
@@ -132,36 +145,35 @@ def build(var: str, spec: dict, cogs: list[dict], force: bool) -> list[str]:
             val = val * ov["scale"]
         write_cog(val.filled(np.nan), profile, OUT / f"{name}.tif", "float32", float("nan"))
         write_cog(classify(val, ov["edges"]), profile, target, "uint8", 0)
-        meta.write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
+        records[name] = {**record, "files": {target.name: file_fields(target)}}
         done.append(name)
         print(f"built {target.relative_to(CATALOG)}", flush=True)
     return done
 
 
-CROSSING_EDGES = [2020, 2030, 2040, 2050, 2060, 2070, 2080, 2090, 2101]
 
-
-def build_crossing(rows: list[dict], force: bool) -> bool:
+def build_crossing(rows: list[dict], force: bool, records: dict) -> bool:
     """Class NASA's two crossing-year COGs by decade (2101, not crossed by
     2100, is its own class) into ``warming-crossing-year/overview-<ssp>.tif``."""
     rows = sorted(rows, key=lambda r: r["key"])
     if len(rows) != 2:
         raise SystemExit(f"want 2 crossing-year COGs, found {len(rows)}")
-    record = {"sources": {r["key"]: r["etag"] for r in rows}, "edges": CROSSING_EDGES,
-              "version": 1}
-    meta = OUT / "crossing.json"
+    record = {"sources_digest": sources_digest(rows), "n_sources": len(rows),
+              "edges": CROSSING_EDGES, "version": 1}
     cdir = CATALOG / "warming-crossing-year"
-    if not force and meta.exists() and json.loads(meta.read_text()) == record:
+    if not force and core(records.get("crossing")) == record:
         return False
+    files = {}
     for r in rows:
         with rasterio.open(f"/vsicurl/{COG_HTTPS}/{r['key']}") as ds:
             arr, profile = ds.read(1, masked=True), ds.profile
         arr = np.ma.masked_invalid(arr)
         scen = parse_cog(r["key"])["scenario"]
-        write_cog(classify(arr, CROSSING_EDGES), profile, cdir / f"overview-{scen}.tif", "uint8", 0)
+        target = cdir / f"overview-{scen}.tif"
+        write_cog(classify(arr, CROSSING_EDGES), profile, target, "uint8", 0)
+        files[target.name] = file_fields(target)
         print(f"built warming-crossing-year/overview-{scen}.tif", flush=True)
-    OUT.mkdir(parents=True, exist_ok=True)
-    meta.write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
+    records["crossing"] = {**record, "files": files}
     return True
 
 
@@ -171,13 +183,19 @@ def run(force: bool = False, only: list[str] | None = None) -> list[str]:
     allc = pq.read_table(STATE / "cogs.parquet", columns=["key", "etag"]).to_pylist()
     cogs = [r for r in allc if r["key"].startswith("monthly/CMIP6_ensemble_median/")]
     changed = []
-    if not only and build_crossing([r for r in allc if r["key"].startswith("crossing/")], force):
-        changed.append("warming-crossing-year")
-    for var, spec in variables()["variables"].items():
-        if only and var not in only:
-            continue
-        if build(var, spec, cogs, force):
-            changed.append(var.lower())
+    records = load_json(RECORDS)
+    OUT.mkdir(parents=True, exist_ok=True)
+    try:
+        if not only and build_crossing([r for r in allc if r["key"].startswith("crossing/")],
+                                       force, records):
+            changed.append("warming-crossing-year")
+        for var, spec in variables()["variables"].items():
+            if only and var not in only:
+                continue
+            if build(var, spec, cogs, force, records):
+                changed.append(var.lower())
+    finally:
+        save_json(RECORDS, records)  # keep what was built, even if a later one fails
     return changed
 
 

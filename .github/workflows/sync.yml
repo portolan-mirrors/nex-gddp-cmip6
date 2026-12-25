@@ -138,6 +138,8 @@ jobs:
             catalog/*/AGENTS.md
             catalog/*/styles/*.json
             catalog/*/thumbnail.png
+            tools/overviews.json
+            tools/updated.json
           if-no-files-found: error
 
       - name: Publish the catalog
@@ -185,10 +187,13 @@ jobs:
             fi
           }
           guard HEAD
-          cp -r "$RUNNER_TEMP/tracked/." catalog/
+          # The artifact's root is the repository root (its paths share no
+          # deeper folder than that).
+          cp -r "$RUNNER_TEMP/tracked/." .
           git add catalog/catalog.json catalog/README.md catalog/AGENTS.md \
             catalog/*/collection.json catalog/*/README.md catalog/*/AGENTS.md \
-            catalog/*/styles/*.json catalog/*/thumbnail.png
+            catalog/*/styles/*.json catalog/*/thumbnail.png \
+            tools/overviews.json tools/updated.json
           if git diff --cached --quiet; then
             echo "tracked metadata unchanged"
             exit 0
@@ -227,7 +232,7 @@ jobs:
       - name: Compare the published state with main
         run: |
           python tools/build_catalog.py --from-published
-          drift=$(git status --porcelain --untracked-files=all -- catalog/)
+          drift=$(git status --porcelain --untracked-files=all -- catalog/ tools/overviews.json tools/updated.json)
           if [ -n "$drift" ]; then
             echo "$drift"
             echo "main is behind the publication: rerun the commit job, or run this workflow with force"

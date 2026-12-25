@@ -38,8 +38,9 @@ import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (BBOX, BROWSER, CATALOG, COG_BUCKET, COG_HTTPS, CONTACT,  # noqa: E402
-                    HOST_URL, ISSUE_URL, NC_HTTPS, PUBLIC_BASE, REPO_URL,
-                    SCENARIOS, STATE, STATS, WORK, md5_multihash, parse_cog, parse_nc,
+                    CROSSING_EDGES, HOST_URL, ISSUE_URL, NC_HTTPS, PUBLIC_BASE, RECORDS,
+                    REPO_URL, SCENARIOS, STAMPS, STATE, STATS, load_json,
+                    md5_multihash, parse_cog, parse_nc, save_json, sources_digest,
                     variables, write_json)
 
 PUBLIC = PUBLIC_BASE
@@ -95,7 +96,6 @@ DATA_RENDER = {
     "tasmax": ("magma", [245, 315], [245, 315]),
     "tasmin": ("magma", [235, 305], [235, 305]),
 }
-CROSSING_EDGES = [2020, 2030, 2040, 2050, 2060, 2070, 2080, 2090, 2101]
 
 
 def cid(var: str) -> str:
@@ -190,10 +190,7 @@ def state_problems(cogs: list[dict], ncs: list[dict]) -> list[str]:
 
 
 def overview_records() -> dict:
-    out = {}
-    for p in sorted((WORK / "overviews").glob("*.json")):
-        out[p.stem] = json.loads(p.read_text())
-    return out
+    return load_json(RECORDS)
 
 
 # ------------------------------------------------------------- colours
@@ -240,7 +237,8 @@ def colormap_object(classes: list[dict]) -> dict:
 
 # -------------------------------------------------------------- overviews
 
-def overview_defs(var: str, spec: dict, records: dict) -> list[dict]:
+def overview_defs(var: str, spec: dict, records: dict, cogs: list[dict]) -> list[dict]:
+    import make_overview
     out = []
     for kind, ov in spec["overview"].items():
         name = f"{var}-{kind}"
@@ -250,8 +248,13 @@ def overview_defs(var: str, spec: dict, records: dict) -> list[dict]:
         if rec["spec"] != ov:
             raise SystemExit(f"{name}: tools/variables.json changed since the overview was "
                              "built; run tools/make_overview.py")
-        years = sorted({parse_cog(k)["year"] for k in rec["sources"]
-                        if parse_cog(k)["scenario"] == "ssp585"})
+        srcs = make_overview.sources(cogs, var, *make_overview.PERIODS["baseline"])
+        if kind != "baseline":
+            srcs += make_overview.sources(cogs, var, *make_overview.PERIODS["future"])
+        if rec["sources_digest"] != sources_digest(srcs):
+            raise SystemExit(f"{name}: its source COGs changed since the overview was built; "
+                             "run tools/make_overview.py")
+        years = rec["ssp585_years"]
         if kind == "baseline":
             title = f"{spec['long_name']}, 1985-2014 mean ({ov['unit']})"
             what = (f"The 1985-2014 mean of NASA's monthly ensemble-median {var} COGs "
@@ -268,10 +271,11 @@ def overview_defs(var: str, spec: dict, records: dict) -> list[dict]:
                 title = "Change in precipitation, 2070-2099 SSP5-8.5 relative to 1985-2014 (%)"
                 what = ("The 2070-2099 SSP5-8.5 mean of NASA's monthly ensemble-median pr COGs "
                         "relative to their 1985-2014 historical mean, in percent; cells with a "
-                        "baseline below 0.1 mm/month are no data" + gap)
+                        f"baseline at or below {ov['min_base']:g} mm/month are no data" + gap)
         classes = classes_for(ov["edges"], ov["colors"], ov["unit"])
         out.append({"kind": kind, "name": name, "title": title, "what": what, "spec": ov,
-                    "classes": classes, "years": years})
+                    "classes": classes, "years": years,
+                    "file": rec["files"][f"overview-{kind}.tif"]})
     return out
 
 
@@ -287,11 +291,17 @@ def overview_asset(cdir: Path, d: dict, start: str, end: str) -> dict:
          "start_datetime": start, "end_datetime": end, **PROJ,
          "bands": [{"name": "class", "data_type": "uint8"}], "nodata": 0,
          "classification:classes": d["classes"]}
-    if path.exists():
-        a.update(file_fields(path))
-    else:
-        a.update(published_fields(cdir.name, path.name))
+    a.update(recorded_file(path, d["file"]))
     return a
+
+
+def recorded_file(path: Path, rec: dict) -> dict:
+    """The size and MD5 tools/make_overview.py recorded for an overview COG.
+    A local copy (on the machine that built it) must match its record."""
+    if path.exists() and file_fields(path) != rec:
+        raise SystemExit(f"{path} does not match its record in tools/overviews.json; "
+                         "rerun tools/make_overview.py --force")
+    return dict(rec)
 
 
 _PUBLISHED: dict | None = None
@@ -412,6 +422,14 @@ class Part:
                 for m in range(1, 13) if (y, m) not in have]
 
 
+def noleap_doy(d: dt.date) -> int:
+    """Day of year on the archive's ``365_day`` calendar, which has no
+    29 February: 1 March is day 60 in every year."""
+    doy = d.timetuple().tm_yday
+    leap = d.year % 4 == 0 and (d.year % 100 != 0 or d.year % 400 == 0)
+    return doy - 1 if leap and d.month > 2 else doy
+
+
 def cog_row(part: Part, r: dict, spec: dict, nc: dict | None) -> dict:
     f = r["f"]
     stem = r["key"].rsplit("/", 1)[1][:-4]
@@ -456,7 +474,7 @@ def cog_row(part: Part, r: dict, spec: dict, nc: dict | None) -> dict:
         assets["source"] = {
             "href": f"{NC_HTTPS}/{nc['key']}", "type": NC_TYPE, "roles": ["source"],
             "title": f"NetCDF v1.0 the COG was cut from ({f['year']})",
-            "description": f"Day {start.timetuple().tm_yday} of the file's 365-day time axis.",
+            "description": f"Band {noleap_doy(start)} (1-based) of the file's 365-day time axis.",
             "file:size": nc["size"], "file:checksum": md5_multihash(nc["md5"]),
         }
     return {
@@ -690,7 +708,8 @@ def crossing_build(cogs: list[dict], updated: str, records: dict) -> tuple[dict,
     if len(rows) != 2:
         raise SystemExit(f"want 2 crossing-year COGs, found {len(rows)}")
     rec = records.get("crossing")
-    if rec is None or rec["sources"] != {r["key"]: r["etag"] for r in rows}:
+    if rec is None or rec["sources_digest"] != sources_digest(rows) or \
+            rec.get("edges") != CROSSING_EDGES:
         raise SystemExit("the crossing-year overview is missing or stale; run "
                          "tools/make_overview.py")
     classes = crossing_classes()
@@ -746,7 +765,7 @@ def crossing_build(cogs: list[dict], updated: str, records: dict) -> tuple[dict,
             "start_datetime": "2005-01-01T00:00:00Z", "end_datetime": "2100-12-31T23:59:59Z",
             **PROJ, "bands": [{"name": "class", "data_type": "uint8"}], "nodata": 0,
             "classification:classes": classes,
-            **(file_fields(path) if path.exists() else published_fields(c, path.name))}
+            **recorded_file(path, rec["files"][path.name])}
         d = {"kind": scen, "title": f"Year of crossing 2 degrees, {SCENARIOS[scen].split(' (')[0]}",
              "classes": classes}
         defs.append(d)
@@ -835,12 +854,12 @@ def build(from_published: bool = False) -> dict:
             write_json(idir / f"{p.id}.json", it)
             items.append(it)
             summary["cogs"] += len(rows)
-        defs = overview_defs(var, spec, records)
+        defs = overview_defs(var, spec, records, cogs)
         for d in defs:
             write_json(cdir / "styles" / f"{d['kind']}.json", style_for(c, d))
         collection_items_parquet(cdir, items, c)
         fingerprint = hashlib.md5(json.dumps(
-            [it["assets"] for it in items] + [[d["spec"], sorted(records[d["name"]]["sources"].items())]
+            [it["assets"] for it in items] + [[d["spec"], records[d["name"]]["sources_digest"]]
                                               for d in defs], sort_keys=True).encode()).hexdigest()
         upd = stamp_for(stamp, c, fingerprint, updated)
         coll = var_collection(var, spec, vparts, defs, items, upd)
@@ -954,15 +973,14 @@ def root_catalog(spec_all: dict, summary: dict, updated: str) -> dict:
 
 # ------------------------------------------------------------ stamps / pub
 
-STAMPS = STATE / "updated.json"
-
-
 def load_stamps() -> dict:
-    return json.loads(STAMPS.read_text()) if STAMPS.exists() else {}
+    """tools/updated.json, tracked in git, so a clean checkout rebuilds the
+    tracked collection JSON with the same ``updated`` values."""
+    return load_json(STAMPS)
 
 
 def save_stamps(s: dict) -> None:
-    STAMPS.write_text(json.dumps(s, indent=1, sort_keys=True) + "\n")
+    save_json(STAMPS, s)
 
 
 def stamp_for(stamps: dict, c: str, fingerprint: str, updated: str) -> str:
@@ -974,7 +992,11 @@ def stamp_for(stamps: dict, c: str, fingerprint: str, updated: str) -> str:
     return updated
 
 
-SYNC_FILES = ("cogs.parquet", "netcdf.parquet", "probe.json", "updated.json", "overviews.json")
+# Published under sync/, in upload order: probe.json last, because it is what
+# the next sync compares with (tools/publish_state.py). The overview records
+# and the stamps are tracked in git instead (tools/overviews.json,
+# tools/updated.json).
+SYNC_FILES = ("cogs.parquet", "netcdf.parquet", "probe.json")
 
 
 def download_published() -> None:
@@ -982,11 +1004,6 @@ def download_published() -> None:
     for name in SYNC_FILES:
         with urllib.request.urlopen(f"{PUBLIC}/sync/{name}", timeout=300) as r:
             (STATE / name).write_bytes(r.read())
-    recs = json.loads((STATE / "overviews.json").read_text())
-    od = WORK / "overviews"
-    od.mkdir(parents=True, exist_ok=True)
-    for name, rec in recs.items():
-        (od / f"{name}.json").write_text(json.dumps(rec, indent=1, sort_keys=True) + "\n")
 
 
 def main() -> int:

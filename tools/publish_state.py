@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Upload the state the published catalog was built from.
 
-Writes ``work/state/{cogs.parquet,netcdf.parquet,probe.json,updated.json,
-overviews.json}`` to ``<write_prefix>/sync/``. tools/sync.py probes against it
-and tools/build_catalog.py --from-published rebuilds the tree from it. Run it
+Writes ``work/state/{cogs.parquet,netcdf.parquet,probe.json}`` to
+``<write_prefix>/sync/``, one file at a time and in that order, with
+probe.json last: tools/sync.py probes against it, so a run that fails part
+way leaves an old probe state and the next sync sees the change again.
+tools/build_catalog.py --from-published rebuilds the tree from the listings
+(the overview records and the ``updated`` stamps are tracked in git). Run it
 only after tools/publish.py --confirm succeeded: the state must never get
 ahead of the published catalog, or the next sync would see no change and
 skip a republish.
@@ -13,7 +16,6 @@ Run: .venv/bin/python tools/publish_state.py [--via-proxy] --confirm
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
@@ -34,9 +36,6 @@ def checked() -> list[Path]:
     found = state_problems(*load_state())
     if found:
         sys.exit(f"the state is not publishable: {found[:5]}")
-    recs = json.loads((STATE / "overviews.json").read_text())
-    if not recs:
-        sys.exit("overviews.json holds no overview record")
     return paths
 
 
@@ -56,10 +55,13 @@ def main() -> int:
     if not args.confirm:
         print("dry run. re-run with --confirm to upload.")
         return 0
-    client = publish.s3_client(publish.aws_session(config), config)
-    for p in paths:
-        client.upload_file(str(p), bucket, f"{prefix}/sync/{p.name}",
-                           ExtraArgs={"ContentType": TYPES[p.suffix]})
+    session = publish.aws_session(config)
+    for p in paths:  # in order, so probe.json goes only after the listings
+        failed = publish.upload_all(session, bucket, [publish.Upload(
+            p, f"{prefix}/sync/{p.name}", TYPES[p.suffix])], config)
+        if failed:
+            sys.exit(f"upload failed: {failed}; probe.json was not replaced, so the "
+                     "next sync retries")
     print("uploaded the sync state")
     return 0
 

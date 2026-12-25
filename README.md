@@ -120,8 +120,9 @@ updates planned", but the NetCDF archive has had three revisions since 2022,
 so the sync follows new files in both buckets.
 
 1. It downloads the state the published catalog was built from (`sync/` in
-   the bucket: the two listings, the probe state, the overview records and
-   the `updated` stamps).
+   the bucket: the two listings and the probe state). The overview records
+   and the `updated` stamps are tracked in git (`tools/overviews.json`,
+   `tools/updated.json`).
 2. Weekly, it probes: it lists the COG bucket's folders, asks each folder for
    one key after its last known key, and compares the ETags of NASA's NetCDF
    md5 index files, about 250 requests. It never lists the 1.6 million COGs.

@@ -73,7 +73,7 @@
     "change": {
      "unit": "%",
      "transform": "percent",
-     "min_base": 1.157e-06,
+     "min_base": 0.1,
      "edges": [
       -40,
       -20,

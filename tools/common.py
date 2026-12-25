@@ -57,6 +57,33 @@ NC_RE = re.compile(
     r"(?:_v(?P<version>\d+\.\d+))?\.nc$")
 
 
+# Decade classes of the crossing-year overviews (tools/make_overview.py
+# classes the pixels, tools/build_catalog.py labels them). 2101 is its own
+# class: not crossed by 2100.
+CROSSING_EDGES = [2020, 2030, 2040, 2050, 2060, 2070, 2080, 2090, 2101]
+
+# Tracked in git, so a build from a clean checkout reproduces the tracked
+# collection JSON: the overview records (sources digest, definition, and the
+# size and MD5 of each overview COG) and the per-collection `updated` stamps.
+RECORDS = ROOT / "tools" / "overviews.json"
+STAMPS = ROOT / "tools" / "updated.json"
+
+
+def load_json(path: Path) -> dict:
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+def save_json(path: Path, obj: dict) -> None:
+    path.write_text(json.dumps(obj, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
+
+
+def sources_digest(rows: list[dict]) -> str:
+    """MD5 over the sorted ``key etag`` lines of an overview's source COGs."""
+    import hashlib
+    text = "\n".join(f"{r['key']} {r['etag']}" for r in sorted(rows, key=lambda r: r["key"]))
+    return hashlib.md5(text.encode()).hexdigest()
+
+
 def variables() -> dict:
     """tools/variables.json: name, unit, render ramp and overview classes."""
     return json.loads((ROOT / "tools" / "variables.json").read_text())

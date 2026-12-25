@@ -100,7 +100,7 @@
       ]
     }
   },
-  "updated": "2026-12-25T22:08:46Z",
+  "updated": "2026-12-25T22:39:21Z",
   "sci:doi": "10.7917/OFSG3345",
   "sci:citation": "Thrasher, B., Wang, W., Michaelis, A. & Nemani, R. (2021). NEX-GDDP-CMIP6. NASA Center for Climate Simulation. https://doi.org/10.7917/OFSG3345",
   "sci:publications": [
@@ -326,7 +326,7 @@
       "description": "The 15 partition items of this collection, one row each. Each row's `assets.data.href` is the COG index of that partition.",
       "table:row_count": 15,
       "file:size": 1101898,
-      "file:checksum": "d501107f2ab023442c98b95cff91798e8a4eee"
+      "file:checksum": "d50110b744fabe74540e382932ce6d03905c50"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -439,8 +439,8 @@
           "color_hint": "BD1726"
         }
       ],
-      "file:size": 62272,
-      "file:checksum": "d501104063ae062a9282a2f2feb518cfb9b4ce"
+      "file:checksum": "d501104063ae062a9282a2f2feb518cfb9b4ce",
+      "file:size": 62272
     },
     "style-baseline": {
       "href": "./styles/baseline.json",
@@ -548,8 +548,8 @@
           "color_hint": "9B0026"
         }
       ],
-      "file:size": 40313,
-      "file:checksum": "d501106d448551a7e645f75fdf6985edd92033"
+      "file:checksum": "d501106d448551a7e645f75fdf6985edd92033",
+      "file:size": 40313
     },
     "style-change": {
       "href": "./styles/change.json",

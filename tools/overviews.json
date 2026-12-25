@@ -1,0 +1,504 @@
+{
+ "crossing": {
+  "edges": [
+   2020,
+   2030,
+   2040,
+   2050,
+   2060,
+   2070,
+   2080,
+   2090,
+   2101
+  ],
+  "files": {
+   "overview-ssp245.tif": {
+    "file:checksum": "d501107abe5894b6b1cccfb9e88c839ace7dfe",
+    "file:size": 47510
+   },
+   "overview-ssp585.tif": {
+    "file:checksum": "d50110b603e370300220958b8b03c38a780203",
+    "file:size": 40884
+   }
+  },
+  "n_sources": 2,
+  "sources_digest": "d73dac3796114ddda3dbf3149404c881",
+  "version": 1
+ },
+ "hurs-baseline": {
+  "files": {
+   "overview-baseline.tif": {
+    "file:checksum": "d50110966a954f774184a2ffa4a98dc3de9b74",
+    "file:size": 51498
+   }
+  },
+  "n_sources": 360,
+  "sources_digest": "483af109553a749818210bf56162efa5",
+  "spec": {
+   "colors": "BrBG",
+   "edges": [
+    30,
+    40,
+    50,
+    60,
+    70,
+    75,
+    80,
+    85
+   ],
+   "unit": "%"
+  },
+  "ssp585_years": [],
+  "version": 1
+ },
+ "huss-baseline": {
+  "files": {
+   "overview-baseline.tif": {
+    "file:checksum": "d501101614c0687a9bdd3e9736d39571938526",
+    "file:size": 56125
+   }
+  },
+  "n_sources": 360,
+  "sources_digest": "319798359956277aa7e1b0a6c5630e7d",
+  "spec": {
+   "colors": "BrBG",
+   "edges": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    12,
+    16
+   ],
+   "scale": 1000,
+   "transform": "scale",
+   "unit": "g/kg"
+  },
+  "ssp585_years": [],
+  "version": 1
+ },
+ "pr-baseline": {
+  "files": {
+   "overview-baseline.tif": {
+    "file:checksum": "d5011089690390a77ee5cbf53a0b5f5d35ed65",
+    "file:size": 54456
+   }
+  },
+  "n_sources": 360,
+  "sources_digest": "f73a29ff32753a601c0468cdc1686a13",
+  "spec": {
+   "colors": "YlGnBu",
+   "edges": [
+    10,
+    25,
+    50,
+    75,
+    100,
+    150,
+    200,
+    300
+   ],
+   "unit": "mm/month"
+  },
+  "ssp585_years": [],
+  "version": 1
+ },
+ "pr-change": {
+  "files": {
+   "overview-change.tif": {
+    "file:checksum": "d50110e829a2f20e1fef3d40083b24ef6cc7a2",
+    "file:size": 51775
+   }
+  },
+  "n_sources": 720,
+  "sources_digest": "f777f39d000e3c56cb2b811ec5b61cf6",
+  "spec": {
+   "colors": "BrBG",
+   "edges": [
+    -40,
+    -20,
+    -10,
+    -5,
+    5,
+    10,
+    20,
+    40
+   ],
+   "min_base": 0.1,
+   "transform": "percent",
+   "unit": "%"
+  },
+  "ssp585_years": [
+   2070,
+   2071,
+   2072,
+   2073,
+   2074,
+   2075,
+   2076,
+   2077,
+   2078,
+   2079,
+   2080,
+   2081,
+   2082,
+   2083,
+   2084,
+   2085,
+   2086,
+   2087,
+   2088,
+   2089,
+   2090,
+   2091,
+   2092,
+   2093,
+   2094,
+   2095,
+   2096,
+   2097,
+   2098,
+   2099
+  ],
+  "version": 1
+ },
+ "rlds-baseline": {
+  "files": {
+   "overview-baseline.tif": {
+    "file:checksum": "d50110477a74cfdf9da500d80897d90f83d418",
+    "file:size": 65123
+   }
+  },
+  "n_sources": 360,
+  "sources_digest": "c0cbce08b8e9459ad284f2993f65089f",
+  "spec": {
+   "colors": "inferno",
+   "edges": [
+    200,
+    225,
+    250,
+    275,
+    300,
+    325,
+    350,
+    375
+   ],
+   "unit": "W m-2"
+  },
+  "ssp585_years": [],
+  "version": 1
+ },
+ "rsds-baseline": {
+  "files": {
+   "overview-baseline.tif": {
+    "file:checksum": "d50110c59cd31896594fbcda6cca6fd0c3c200",
+    "file:size": 40713
+   }
+  },
+  "n_sources": 360,
+  "sources_digest": "fc05c3004c7c2a171240e9491ab7cdd8",
+  "spec": {
+   "colors": "inferno",
+   "edges": [
+    120,
+    140,
+    160,
+    180,
+    200,
+    220,
+    240,
+    260
+   ],
+   "unit": "W m-2"
+  },
+  "ssp585_years": [],
+  "version": 1
+ },
+ "sfcWind-baseline": {
+  "files": {
+   "overview-baseline.tif": {
+    "file:checksum": "d501102fabf44588cbf671026bfb8be852a8bf",
+    "file:size": 58205
+   }
+  },
+  "n_sources": 360,
+  "sources_digest": "b5c73bf868e9b72e1dfdbe8961aa97e0",
+  "spec": {
+   "colors": "PuBu",
+   "edges": [
+    1,
+    1.5,
+    2,
+    2.5,
+    3,
+    3.5,
+    4,
+    5
+   ],
+   "unit": "m s-1"
+  },
+  "ssp585_years": [],
+  "version": 1
+ },
+ "tas-baseline": {
+  "files": {
+   "overview-baseline.tif": {
+    "file:checksum": "d50110075b10b3a8b69fda8da9a5152f605d56",
+    "file:size": 59863
+   }
+  },
+  "n_sources": 360,
+  "sources_digest": "23fdf78b64ee8adf56715b8af3a68918",
+  "spec": {
+   "colors": "RdYlBu_r",
+   "edges": [
+    -20,
+    -10,
+    -5,
+    0,
+    5,
+    10,
+    15,
+    20,
+    25
+   ],
+   "offset": -273.15,
+   "transform": "offset",
+   "unit": "°C"
+  },
+  "ssp585_years": [],
+  "version": 1
+ },
+ "tas-change": {
+  "files": {
+   "overview-change.tif": {
+    "file:checksum": "d50110abaf4fef48ff463fe6ac396b32ca074d",
+    "file:size": 40397
+   }
+  },
+  "n_sources": 708,
+  "sources_digest": "6285942d43e3bbd92def01ef67f22099",
+  "spec": {
+   "colors": "YlOrRd",
+   "edges": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "transform": "difference",
+   "unit": "K"
+  },
+  "ssp585_years": [
+   2070,
+   2071,
+   2072,
+   2073,
+   2074,
+   2075,
+   2076,
+   2077,
+   2078,
+   2079,
+   2080,
+   2081,
+   2082,
+   2083,
+   2084,
+   2085,
+   2086,
+   2087,
+   2088,
+   2089,
+   2090,
+   2091,
+   2092,
+   2093,
+   2094,
+   2095,
+   2097,
+   2098,
+   2099
+  ],
+  "version": 1
+ },
+ "tasmax-baseline": {
+  "files": {
+   "overview-baseline.tif": {
+    "file:checksum": "d501102f04bebc51417e094661507358293a73",
+    "file:size": 60621
+   }
+  },
+  "n_sources": 360,
+  "sources_digest": "9d47f95de91b021f674187386c3d446c",
+  "spec": {
+   "colors": "RdYlBu_r",
+   "edges": [
+    -15,
+    -5,
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ],
+   "offset": -273.15,
+   "transform": "offset",
+   "unit": "°C"
+  },
+  "ssp585_years": [],
+  "version": 1
+ },
+ "tasmax-change": {
+  "files": {
+   "overview-change.tif": {
+    "file:checksum": "d50110d989fc3c1192c627561c18847d98507f",
+    "file:size": 40274
+   }
+  },
+  "n_sources": 720,
+  "sources_digest": "894cf327ff087de9bb16a030a09efebf",
+  "spec": {
+   "colors": "YlOrRd",
+   "edges": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "transform": "difference",
+   "unit": "K"
+  },
+  "ssp585_years": [
+   2070,
+   2071,
+   2072,
+   2073,
+   2074,
+   2075,
+   2076,
+   2077,
+   2078,
+   2079,
+   2080,
+   2081,
+   2082,
+   2083,
+   2084,
+   2085,
+   2086,
+   2087,
+   2088,
+   2089,
+   2090,
+   2091,
+   2092,
+   2093,
+   2094,
+   2095,
+   2096,
+   2097,
+   2098,
+   2099
+  ],
+  "version": 1
+ },
+ "tasmin-baseline": {
+  "files": {
+   "overview-baseline.tif": {
+    "file:checksum": "d501104063ae062a9282a2f2feb518cfb9b4ce",
+    "file:size": 62272
+   }
+  },
+  "n_sources": 360,
+  "sources_digest": "956e6a6e3f68191d0de0a02c7a0a5c86",
+  "spec": {
+   "colors": "RdYlBu_r",
+   "edges": [
+    -25,
+    -15,
+    -10,
+    -5,
+    0,
+    5,
+    10,
+    15,
+    20
+   ],
+   "offset": -273.15,
+   "transform": "offset",
+   "unit": "°C"
+  },
+  "ssp585_years": [],
+  "version": 1
+ },
+ "tasmin-change": {
+  "files": {
+   "overview-change.tif": {
+    "file:checksum": "d501106d448551a7e645f75fdf6985edd92033",
+    "file:size": 40313
+   }
+  },
+  "n_sources": 708,
+  "sources_digest": "bd59e99e9337cfc014968b83339fd2bf",
+  "spec": {
+   "colors": "YlOrRd",
+   "edges": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "transform": "difference",
+   "unit": "K"
+  },
+  "ssp585_years": [
+   2070,
+   2071,
+   2072,
+   2073,
+   2074,
+   2075,
+   2076,
+   2077,
+   2078,
+   2079,
+   2080,
+   2081,
+   2082,
+   2083,
+   2084,
+   2085,
+   2086,
+   2087,
+   2088,
+   2089,
+   2090,
+   2091,
+   2092,
+   2094,
+   2095,
+   2096,
+   2097,
+   2098,
+   2099
+  ],
+  "version": 1
+ }
+}

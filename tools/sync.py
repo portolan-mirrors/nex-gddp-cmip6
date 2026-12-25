@@ -29,14 +29,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_catalog  # noqa: E402
 import make_overview  # noqa: E402
 import upstream  # noqa: E402
-from common import STATE, WORK  # noqa: E402
+from common import STATE  # noqa: E402
 
 
 def fingerprint(path: Path) -> set[tuple]:
+    """Key, size and ETag of every listed file, and for the NetCDF listing the
+    MD5 from NASA's index, which the catalog publishes as file:checksum."""
     if not path.exists():
         return set()
-    t = pq.read_table(path, columns=["key", "size", "etag"]).to_pylist()
-    return {(r["key"], r["size"], r["etag"]) for r in t}
+    cols = [c for c in ("key", "size", "etag", "md5") if c in pq.read_schema(path).names]
+    t = pq.read_table(path, columns=cols).to_pylist()
+    return {tuple(r[c] for c in cols) for r in t}
 
 
 def output(**kv) -> None:
@@ -46,12 +49,6 @@ def output(**kv) -> None:
         if out:
             with open(out, "a") as f:
                 f.write(f"{k}={v}\n")
-
-
-def overviews_json() -> None:
-    """Gather the overview records into the published state."""
-    recs = {p.stem: json.loads(p.read_text()) for p in sorted((WORK / "overviews").glob("*.json"))}
-    (STATE / "overviews.json").write_text(json.dumps(recs, indent=1, sort_keys=True) + "\n")
 
 
 def main() -> int:
@@ -81,7 +78,6 @@ def main() -> int:
         # The probe saw a change that touches nothing this catalog indexes
         # (say, a NetCDF index revised for another model). Keep the new probe
         # state so the next run does not see it again.
-        overviews_json()
         print("no indexed file changed; only the probe state moves")
         output(changed="state")
         return 0
@@ -91,7 +87,6 @@ def main() -> int:
         build_catalog.build()  # writes the classes the thumbnails read
         subprocess.run([sys.executable, str(Path(__file__).with_name("make_thumbnail.py")), *rebuilt],
                        check=True)
-    overviews_json()
     print(json.dumps(build_catalog.build()))
     output(changed="true")
     return 0

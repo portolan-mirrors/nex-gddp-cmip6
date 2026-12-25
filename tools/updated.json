@@ -1,0 +1,42 @@
+{
+ "hurs": {
+  "fingerprint": "a291001800a8a82ee6ec77efe00a4bc0",
+  "updated": "2026-12-25T22:39:21Z"
+ },
+ "huss": {
+  "fingerprint": "5932c2b826e8d5b79843f031175de7fd",
+  "updated": "2026-12-25T22:39:21Z"
+ },
+ "pr": {
+  "fingerprint": "24e93878c90fce2746148140c5f7ae4b",
+  "updated": "2026-12-25T22:39:21Z"
+ },
+ "rlds": {
+  "fingerprint": "b14f807f7c51cf1f01ef40bc74285c79",
+  "updated": "2026-12-25T22:39:21Z"
+ },
+ "rsds": {
+  "fingerprint": "a1ad3b08f07fbaf321f1727fcdd6fd1e",
+  "updated": "2026-12-25T22:39:21Z"
+ },
+ "sfcwind": {
+  "fingerprint": "ae173e1749b74386764bf34675a4b1f0",
+  "updated": "2026-12-25T22:39:21Z"
+ },
+ "tas": {
+  "fingerprint": "b984e3fdd29635f987d6d202612174cb",
+  "updated": "2026-12-25T22:39:21Z"
+ },
+ "tasmax": {
+  "fingerprint": "02c7ea85ae261dce817da522b08aa9ec",
+  "updated": "2026-12-25T22:39:21Z"
+ },
+ "tasmin": {
+  "fingerprint": "aa9d1c2cfaa90eaea7b3e6bb09738353",
+  "updated": "2026-12-25T22:39:21Z"
+ },
+ "warming-crossing-year": {
+  "fingerprint": "0c07e7413831a95a5d855cc5665ece3a",
+  "updated": "2026-12-25T22:08:46Z"
+ }
+}

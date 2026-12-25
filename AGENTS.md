@@ -58,13 +58,15 @@ grader's rashid stops at about 10,000 documents).
 
 ### State
 
-`work/state/` holds `cogs.parquet` and `netcdf.parquet` (the listings),
-`probe.json` (what the weekly probe compares), `updated.json` (per-collection
-`updated` stamps, moved only when a collection's inputs change) and
-`overviews.json` (the overview records). They are published under `sync/` in
-the bucket. `tools/build_catalog.py --from-published` rebuilds the whole tree
-from them with no listing and no reads of NASA's files. Never hand-edit the
-state.
+`work/state/` holds `cogs.parquet` and `netcdf.parquet` (the listings) and
+`probe.json` (what the weekly probe compares). They are published under
+`sync/` in the bucket, probe.json last. Tracked in git: `tools/overviews.json`
+(per overview: a digest of its source COGs, its definition, and the size and
+MD5 of the COG it wrote) and `tools/updated.json` (per-collection `updated`
+stamps, moved only when a collection's inputs change). With those,
+`tools/build_catalog.py --from-published` rebuilds the tracked tree exactly,
+with no listing and no reads of NASA's files. Never hand-edit the state or
+the records; commit the records and stamps with the tree they built.
 
 ### Publishing
 

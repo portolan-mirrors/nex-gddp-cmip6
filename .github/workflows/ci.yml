@@ -42,13 +42,15 @@ jobs:
       # disagree. git-ignored generated files do not count.
       - name: Build the tree from the published state
         run: |
-          # A change to an overview or thumbnail definition rebuilds that
-          # derivative from NASA's files (no listing, no hashing); the build
-          # refuses an overview or thumbnail record the definitions no longer
-          # describe.
+          # The overview records and the `updated` stamps are tracked
+          # (tools/overviews.json, tools/updated.json), so a commit rebuilds
+          # to its own tracked files. The build refuses an overview record
+          # that tools/variables.json or the listing no longer describes: a
+          # change to an overview definition needs tools/make_overview.py and
+          # tools/make_thumbnail.py on the VM, a publish, then the commit.
           python tools/build_catalog.py --from-published
-          drift=$(git status --porcelain --untracked-files=all -- catalog/)
-          if [ -n "$drift" ]; then echo "$drift"; git diff -- catalog/ | head -200; exit 1; fi
+          drift=$(git status --porcelain --untracked-files=all -- catalog/ tools/overviews.json tools/updated.json)
+          if [ -n "$drift" ]; then echo "$drift"; git diff -- catalog/ tools/ | head -200; exit 1; fi
 
       # CI_LIGHT exempts asset hrefs with a data suffix (overview.tif) from
       # the link check: they live in the bucket, not in git.

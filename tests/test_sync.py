@@ -16,8 +16,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import build_catalog  # noqa: E402
 import preflight  # noqa: E402
+import sync  # noqa: E402
 import upstream  # noqa: E402
-from common import parse_cog, parse_nc  # noqa: E402
+from common import parse_cog, parse_nc, sources_digest  # noqa: E402
 
 failures: list[str] = []
 
@@ -99,6 +100,31 @@ st = {}
 first = build_catalog.stamp_for(st, "tas", "fp1", "2026-01-01T00:00:00Z")
 check(build_catalog.stamp_for(st, "tas", "fp1", "2027-01-01T00:00:00Z") == first, "same inputs keep updated")
 check(build_catalog.stamp_for(st, "tas", "fp2", "2027-01-01T00:00:00Z") != first, "new inputs move updated")
+
+# day numbers on the archive's 365_day calendar (no 29 February)
+import datetime as dt  # noqa: E402
+for d, want in [((2052, 2, 28), 59), ((2052, 3, 1), 60), ((2052, 12, 31), 365),
+                ((2051, 3, 1), 60), ((2000, 12, 31), 365), ((1900, 3, 1), 60)]:
+    got = build_catalog.noleap_doy(dt.datetime(*d))
+    check(got == want, f"noleap_doy{d} is {want} (got {got})")
+
+# the overview sources digest does not depend on row order
+rows = [{"key": "a", "etag": "1"}, {"key": "b", "etag": "2"}]
+check(sources_digest(rows) == sources_digest(rows[::-1]), "the sources digest ignores order")
+check(sources_digest(rows) != sources_digest([rows[0], {"key": "b", "etag": "3"}]),
+      "the sources digest moves with an ETag")
+
+# a NetCDF MD5 revised in NASA's index, with the file unchanged, is a change
+with tempfile.TemporaryDirectory() as tmp:
+    import pyarrow as pa  # noqa: E402
+    import pyarrow.parquet as pq  # noqa: E402
+    a, b = Path(tmp) / "a.parquet", Path(tmp) / "b.parquet"
+    pq.write_table(pa.table({"key": ["x.nc"], "size": [1], "etag": ["e-2"], "md5": ["00"]}), a)
+    pq.write_table(pa.table({"key": ["x.nc"], "size": [1], "etag": ["e-2"], "md5": ["ff"]}), b)
+    check(sync.fingerprint(a) != sync.fingerprint(b), "an MD5-only revision changes the fingerprint")
+
+# the state upload order puts probe.json last
+check(build_catalog.SYNC_FILES[-1] == "probe.json", "probe.json is uploaded last")
 
 # preflight
 with tempfile.TemporaryDirectory() as tmp:

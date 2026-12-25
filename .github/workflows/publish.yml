@@ -55,11 +55,12 @@ jobs:
       - name: Build the tree from the published state, and stop on drift
         run: |
           # No listing and no reads of NASA's files. The build refuses an
-          # overview record that tools/variables.json no longer describes:
-          # run tools/make_overview.py and tools/make_thumbnail.py on the VM,
-          # or the sync with force, for a change to an overview definition.
+          # overview record (tools/overviews.json) that tools/variables.json
+          # no longer describes: for a change to an overview definition, run
+          # tools/make_overview.py and tools/make_thumbnail.py on the VM and
+          # publish from there, then commit the records.
           python tools/build_catalog.py --from-published
-          drift=$(git status --porcelain --untracked-files=all -- catalog/)
+          drift=$(git status --porcelain --untracked-files=all -- catalog/ tools/overviews.json tools/updated.json)
           if [ -n "$drift" ]; then echo "$drift"; exit 1; fi
 
       - name: Gate the tree

@@ -1,10 +1,15 @@
+# Exact pins for the packages whose output lands in published bytes: rustac
+# and pyarrow write items.parquet and cogs.parquet (their MD5s are tracked in
+# collection.json and feed the `updated` stamps), numpy and rasterio the
+# overview pixels, matplotlib the palette colours. Upgrade them on purpose,
+# with a regenerated tree.
+rustac==0.9.19
+pyarrow==27.0.0
+numpy==2.5.5
+rasterio==1.5.2
+matplotlib==3.11.2
 boto3>=1.40
 duckdb>=1.4
-pyarrow>=20
 pyyaml>=6
-rasterio>=1.4
 rio-cogeo>=5.4
-rustac>=0.9
-numpy>=2
 pillow>=11
-matplotlib>=3.9

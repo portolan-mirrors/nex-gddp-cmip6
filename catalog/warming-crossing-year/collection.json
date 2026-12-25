@@ -382,8 +382,8 @@
           "color_hint": "D9D9D9"
         }
       ],
-      "file:size": 47510,
-      "file:checksum": "d501107abe5894b6b1cccfb9e88c839ace7dfe"
+      "file:checksum": "d501107abe5894b6b1cccfb9e88c839ace7dfe",
+      "file:size": 47510
     },
     "style-ssp245": {
       "href": "./styles/ssp245.json",
@@ -497,8 +497,8 @@
           "color_hint": "D9D9D9"
         }
       ],
-      "file:size": 40884,
-      "file:checksum": "d50110b603e370300220958b8b03c38a780203"
+      "file:checksum": "d50110b603e370300220958b8b03c38a780203",
+      "file:size": 40884
     },
     "style-ssp585": {
       "href": "./styles/ssp585.json",

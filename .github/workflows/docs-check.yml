@@ -34,7 +34,7 @@ jobs:
         run: |
           set -euo pipefail
           python tools/build_catalog.py --from-published
-          drift=$(git status --porcelain --untracked-files=all -- catalog/)
+          drift=$(git status --porcelain --untracked-files=all -- catalog/ tools/overviews.json tools/updated.json)
           if [ -n "$drift" ]; then echo "$drift"; exit 1; fi
           python tools/compare_published.py
 
