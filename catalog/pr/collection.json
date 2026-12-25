@@ -1,0 +1,728 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/render/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/classification/v2.0.0/schema.json"
+  ],
+  "id": "pr",
+  "title": "Precipitation (pr), NEX-GDDP-CMIP6 COGs",
+  "description": "NASA's NEX-GDDP-CMIP6 precipitation (`pr`, kg m-2 s-1) at 0.25 degrees, from the COG subset on AWS: 173,007 daily COGs from two CMIP6 models only (GFDL-CM4 and GISS-E2-1-G), historical 1950-2014 and SSP2-4.5 and SSP5-8.5 2015-2100, plus 8,460 monthly ensemble COGs (median, 10th and 90th percentile). The full archive's other models and scenarios exist only as NetCDF and are not indexed here. The COGs and NetCDF files are linked in place in NASA's buckets. Each partition item's stac-geoparquet index lists its COGs. Read the [agent guide](AGENTS.md) before you query.",
+  "keywords": [
+    "climate",
+    "climate projections",
+    "CMIP6",
+    "NEX-GDDP-CMIP6",
+    "downscaling",
+    "bias correction",
+    "BCSD",
+    "NASA",
+    "daily",
+    "0.25 degree",
+    "global",
+    "precipitation flux",
+    "pr"
+  ],
+  "license": "CC0-1.0",
+  "providers": [
+    {
+      "name": "NASA Earth Exchange (NEX), NASA Ames Research Center",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.nasa.gov/nasa-earth-exchange-nex/",
+      "description": "Produced NEX-GDDP-CMIP6 with the Climate Analytics Group (BCSD bias correction and spatial disaggregation of CMIP6 runs) and licenses it CC0."
+    },
+    {
+      "name": "NASA Center for Climate Simulation (NCCS)",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://www.nccs.nasa.gov/services/data-collections/land-based-products/nex-gddp-cmip6",
+      "description": "Distributes the archive and cut the COG subset from the NetCDF files."
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/nex-gddp-cmip6",
+      "email": "nissim@radiant.earth",
+      "description": "Maintains this catalog: the STAC items, the stac-geoparquet indexes, the overviews and the documentation. The COGs and NetCDF files stay in NASA's buckets on the Registry of Open Data on AWS."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Portolan Mirrors",
+      "organization": "Portolan Mirrors",
+      "emails": [
+        {
+          "value": "nissim@radiant.earth"
+        }
+      ],
+      "roles": [
+        "host",
+        "maintainer"
+      ],
+      "links": [
+        {
+          "rel": "about",
+          "href": "https://source.coop/portolan-mirrors/nex-gddp-cmip6",
+          "type": "text/html"
+        }
+      ]
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -60.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1950-01-01T00:00:00Z",
+          "2100-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T22:08:46Z",
+  "sci:doi": "10.7917/OFSG3345",
+  "sci:citation": "Thrasher, B., Wang, W., Michaelis, A. & Nemani, R. (2021). NEX-GDDP-CMIP6. NASA Center for Climate Simulation. https://doi.org/10.7917/OFSG3345",
+  "sci:publications": [
+    {
+      "doi": "10.1038/s41597-022-01393-4",
+      "citation": "Thrasher, B., Wang, W., Michaelis, A., Melton, F., Lee, T. & Nemani, R. (2022). NASA Global Daily Downscaled Projections, CMIP6. Scientific Data 9, 262. https://doi.org/10.1038/s41597-022-01393-4"
+    }
+  ],
+  "summaries": {
+    "nexgddp:model": [
+      "GFDL-CM4",
+      "GISS-E2-1-G"
+    ],
+    "nexgddp:scenario": [
+      "historical",
+      "ssp245",
+      "ssp585"
+    ],
+    "nexgddp:statistic": [
+      "median",
+      "p10",
+      "p90"
+    ],
+    "nexgddp:frequency": [
+      "day",
+      "month"
+    ]
+  },
+  "renders": {
+    "overview-baseline": {
+      "title": "Precipitation, 1985-2014 mean (mm/month)",
+      "assets": [
+        "overview-baseline"
+      ],
+      "nodata": 0,
+      "rescale": [
+        [
+          0,
+          9
+        ]
+      ],
+      "colormap": {
+        "0": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "1": [
+          247,
+          252,
+          199,
+          255
+        ],
+        "2": [
+          225,
+          243,
+          178,
+          255
+        ],
+        "3": [
+          183,
+          227,
+          182,
+          255
+        ],
+        "4": [
+          120,
+          203,
+          188,
+          255
+        ],
+        "5": [
+          64,
+          181,
+          196,
+          255
+        ],
+        "6": [
+          33,
+          149,
+          192,
+          255
+        ],
+        "7": [
+          33,
+          106,
+          173,
+          255
+        ],
+        "8": [
+          36,
+          65,
+          154,
+          255
+        ],
+        "9": [
+          21,
+          39,
+          114,
+          255
+        ]
+      }
+    },
+    "overview-change": {
+      "title": "Change in precipitation, 2070-2099 SSP5-8.5 relative to 1985-2014 (%)",
+      "assets": [
+        "overview-change"
+      ],
+      "nodata": 0,
+      "rescale": [
+        [
+          0,
+          9
+        ]
+      ],
+      "colormap": {
+        "0": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "1": [
+          115,
+          66,
+          8,
+          255
+        ],
+        "2": [
+          173,
+          112,
+          33,
+          255
+        ],
+        "3": [
+          216,
+          180,
+          108,
+          255
+        ],
+        "4": [
+          243,
+          228,
+          187,
+          255
+        ],
+        "5": [
+          244,
+          245,
+          245,
+          255
+        ],
+        "6": [
+          191,
+          231,
+          225,
+          255
+        ],
+        "7": [
+          112,
+          193,
+          182,
+          255
+        ],
+        "8": [
+          35,
+          134,
+          126,
+          255
+        ],
+        "9": [
+          1,
+          83,
+          73,
+          255
+        ]
+      }
+    },
+    "data-daily": {
+      "title": "Daily pr COGs (ylgn, 0 to 0.0005 kg m-2 s-1)",
+      "assets": [
+        "data"
+      ],
+      "colormap_name": "ylgn",
+      "rescale": [
+        [
+          0,
+          0.0005
+        ]
+      ],
+      "nodata": "nan"
+    },
+    "data-monthly": {
+      "title": "Monthly pr COGs (ylgn, 0 to 300 mm/month)",
+      "assets": [
+        "data"
+      ],
+      "colormap_name": "ylgn",
+      "rescale": [
+        [
+          0,
+          300
+        ]
+      ],
+      "nodata": "nan"
+    }
+  },
+  "assets": {
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "title": "Partition item index (stac-geoparquet)",
+      "description": "The 15 partition items of this collection, one row each. Each row's `assets.data.href` is the COG index of that partition.",
+      "table:row_count": 15,
+      "file:size": 1100487,
+      "file:checksum": "d50110faf7fcb16b07c26ac35bd8c2f0493a6e"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Thumbnail: Precipitation, 1985-2014 mean (mm/month)",
+      "description": "The collection's default style rendered at 1024 x 683 in Web Mercator over Esri World Light Gray.",
+      "file:size": 151711,
+      "file:checksum": "d501107b965e55db56c05808b587d053773cb0"
+    },
+    "overview-baseline": {
+      "href": "./overview-baseline.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "overview",
+        "visual"
+      ],
+      "title": "Overview: Precipitation, 1985-2014 mean (mm/month)",
+      "description": "The 1985-2014 mean of NASA's monthly ensemble-median pr COGs (historical experiment, 360 months). Classed into 9 classes on the data's own 0.25 degree grid and stored as a uint8 COG (class 1 to 9, 0 is no data), so it is a picture of the data at full resolution. Read values from the linked COGs. Built by `tools/make_overview.py`.",
+      "start_datetime": "1985-01-01T00:00:00Z",
+      "end_datetime": "2014-12-31T23:59:59Z",
+      "proj:code": "EPSG:4326",
+      "proj:shape": [
+        600,
+        1440
+      ],
+      "proj:transform": [
+        0.25,
+        0.0,
+        -180.0,
+        0.0,
+        -0.25,
+        90.0
+      ],
+      "bands": [
+        {
+          "name": "class",
+          "data_type": "uint8"
+        }
+      ],
+      "nodata": 0,
+      "classification:classes": [
+        {
+          "value": 0,
+          "name": "no-data",
+          "title": "No data",
+          "description": "Ocean, Antarctica south of 60 S, or no value",
+          "nodata": true
+        },
+        {
+          "value": 1,
+          "name": "class-1",
+          "title": "below 10 mm/month",
+          "color_hint": "F7FCC7"
+        },
+        {
+          "value": 2,
+          "name": "class-2",
+          "title": "10 to 25 mm/month",
+          "color_hint": "E1F3B2"
+        },
+        {
+          "value": 3,
+          "name": "class-3",
+          "title": "25 to 50 mm/month",
+          "color_hint": "B7E3B6"
+        },
+        {
+          "value": 4,
+          "name": "class-4",
+          "title": "50 to 75 mm/month",
+          "color_hint": "78CBBC"
+        },
+        {
+          "value": 5,
+          "name": "class-5",
+          "title": "75 to 100 mm/month",
+          "color_hint": "40B5C4"
+        },
+        {
+          "value": 6,
+          "name": "class-6",
+          "title": "100 to 150 mm/month",
+          "color_hint": "2195C0"
+        },
+        {
+          "value": 7,
+          "name": "class-7",
+          "title": "150 to 200 mm/month",
+          "color_hint": "216AAD"
+        },
+        {
+          "value": 8,
+          "name": "class-8",
+          "title": "200 to 300 mm/month",
+          "color_hint": "24419A"
+        },
+        {
+          "value": 9,
+          "name": "class-9",
+          "title": "300 mm/month and above",
+          "color_hint": "152772"
+        }
+      ],
+      "file:size": 54456,
+      "file:checksum": "d5011089690390a77ee5cbf53a0b5f5d35ed65"
+    },
+    "style-baseline": {
+      "href": "./styles/baseline.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "Precipitation, 1985-2014 mean (mm/month)",
+      "description": "MapLibre style: the `overview-baseline` COG coloured by class over Esri World Light Gray. Needs maplibre-cog-protocol.",
+      "file:size": 2144,
+      "file:checksum": "d5011004e67a50566a4f0a100e6c8bd6900870"
+    },
+    "overview-change": {
+      "href": "./overview-change.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "overview",
+        "visual"
+      ],
+      "title": "Overview: Change in precipitation, 2070-2099 SSP5-8.5 relative to 1985-2014 (%)",
+      "description": "The 2070-2099 SSP5-8.5 mean of NASA's monthly ensemble-median pr COGs relative to their 1985-2014 historical mean, in percent; cells with a baseline below 0.1 mm/month are no data. Classed into 9 classes on the data's own 0.25 degree grid and stored as a uint8 COG (class 1 to 9, 0 is no data), so it is a picture of the data at full resolution. Read values from the linked COGs. Built by `tools/make_overview.py`.",
+      "start_datetime": "1985-01-01T00:00:00Z",
+      "end_datetime": "2099-12-31T23:59:59Z",
+      "proj:code": "EPSG:4326",
+      "proj:shape": [
+        600,
+        1440
+      ],
+      "proj:transform": [
+        0.25,
+        0.0,
+        -180.0,
+        0.0,
+        -0.25,
+        90.0
+      ],
+      "bands": [
+        {
+          "name": "class",
+          "data_type": "uint8"
+        }
+      ],
+      "nodata": 0,
+      "classification:classes": [
+        {
+          "value": 0,
+          "name": "no-data",
+          "title": "No data",
+          "description": "Ocean, Antarctica south of 60 S, or no value",
+          "nodata": true
+        },
+        {
+          "value": 1,
+          "name": "class-1",
+          "title": "below -40 %",
+          "color_hint": "734208"
+        },
+        {
+          "value": 2,
+          "name": "class-2",
+          "title": "-40 to -20 %",
+          "color_hint": "AD7021"
+        },
+        {
+          "value": 3,
+          "name": "class-3",
+          "title": "-20 to -10 %",
+          "color_hint": "D8B46C"
+        },
+        {
+          "value": 4,
+          "name": "class-4",
+          "title": "-10 to -5 %",
+          "color_hint": "F3E4BB"
+        },
+        {
+          "value": 5,
+          "name": "class-5",
+          "title": "-5 to 5 %",
+          "color_hint": "F4F5F5"
+        },
+        {
+          "value": 6,
+          "name": "class-6",
+          "title": "5 to 10 %",
+          "color_hint": "BFE7E1"
+        },
+        {
+          "value": 7,
+          "name": "class-7",
+          "title": "10 to 20 %",
+          "color_hint": "70C1B6"
+        },
+        {
+          "value": 8,
+          "name": "class-8",
+          "title": "20 to 40 %",
+          "color_hint": "23867E"
+        },
+        {
+          "value": 9,
+          "name": "class-9",
+          "title": "40 % and above",
+          "color_hint": "015349"
+        }
+      ],
+      "file:size": 52057,
+      "file:checksum": "d501100b81f903e3d5a39e2d9bc6de7c6ec315"
+    },
+    "style-change": {
+      "href": "./styles/change.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Change in precipitation, 2070-2099 SSP5-8.5 relative to 1985-2014 (%)",
+      "description": "MapLibre style: the `overview-change` COG coloured by class over Esri World Light Gray. Needs maplibre-cog-protocol.",
+      "file:size": 2133,
+      "file:checksum": "d5011073194d487894633be58c63e741a9e529"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "NEX-GDDP-CMIP6 (Portolan mirror)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/nex-gddp-cmip6/pr/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "pr collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "pr agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://registry.opendata.aws/nex-gddp-cmip6/",
+      "type": "text/html",
+      "title": "NEX-GDDP-CMIP6 on the Registry of Open Data on AWS (licence statement)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.7917/OFSG3345",
+      "type": "text/html",
+      "title": "NEX-GDDP-CMIP6 dataset DOI (NCCS)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6-v2-Tech_Note.pdf",
+      "type": "application/pdf",
+      "title": "NEX-GDDP-CMIP6 v2 Tech Note (NASA)"
+    },
+    {
+      "rel": "related",
+      "href": "../warming-crossing-year/collection.json",
+      "type": "application/json",
+      "title": "Year the 2 degree warming threshold is crossed"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nex-gddp-cmip6/pr/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/nex-gddp-cmip6",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/nex-gddp-cmip6/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/nex-gddp-cmip6",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "type": "text/html",
+      "title": "CC0 1.0 Universal (NASA's statement on the AWS registry)"
+    },
+    {
+      "rel": "item",
+      "href": "./pr-daily-gfdl-cm4-historical/pr-daily-gfdl-cm4-historical.json",
+      "type": "application/geo+json",
+      "title": "Precipitation (pr), daily, GFDL-CM4, Historical (1950-2014)"
+    },
+    {
+      "rel": "item",
+      "href": "./pr-daily-gfdl-cm4-ssp245/pr-daily-gfdl-cm4-ssp245.json",
+      "type": "application/geo+json",
+      "title": "Precipitation (pr), daily, GFDL-CM4, SSP2-4.5 (2015-2100)"
+    },
+    {
+      "rel": "item",
+      "href": "./pr-daily-gfdl-cm4-ssp585/pr-daily-gfdl-cm4-ssp585.json",
+      "type": "application/geo+json",
+      "title": "Precipitation (pr), daily, GFDL-CM4, SSP5-8.5 (2015-2100)"
+    },
+    {
+      "rel": "item",
+      "href": "./pr-daily-giss-e2-1-g-historical/pr-daily-giss-e2-1-g-historical.json",
+      "type": "application/geo+json",
+      "title": "Precipitation (pr), daily, GISS-E2-1-G, Historical (1950-2014)"
+    },
+    {
+      "rel": "item",
+      "href": "./pr-daily-giss-e2-1-g-ssp245/pr-daily-giss-e2-1-g-ssp245.json",
+      "type": "application/geo+json",
+      "title": "Precipitation (pr), daily, GISS-E2-1-G, SSP2-4.5 (2015-2100)"
+    },
+    {
+      "rel": "item",
+      "href": "./pr-daily-giss-e2-1-g-ssp585/pr-daily-giss-e2-1-g-ssp585.json",
+      "type": "application/geo+json",
+      "title": "Precipitation (pr), daily, GISS-E2-1-G, SSP5-8.5 (2015-2100)"
+    },
+    {
+      "rel": "item",
+      "href": "./pr-monthly-ensemble-median-historical/pr-monthly-ensemble-median-historical.json",
+      "type": "application/geo+json",
+      "title": "Precipitation (pr), monthly ensemble median, Historical (1950-2014)"
+    },
+    {
+      "rel": "item",
+      "href": "./pr-monthly-ensemble-median-ssp245/pr-monthly-ensemble-median-ssp245.json",
+      "type": "application/geo+json",
+      "title": "Precipitation (pr), monthly ensemble median, SSP2-4.5 (2015-2100)"
+    },
+    {
+      "rel": "item",
+      "href": "./pr-monthly-ensemble-median-ssp585/pr-monthly-ensemble-median-ssp585.json",
+      "type": "application/geo+json",
+      "title": "Precipitation (pr), monthly ensemble median, SSP5-8.5 (2015-2100)"
+    },
+    {
+      "rel": "item",
+      "href": "./pr-monthly-ensemble-p10-historical/pr-monthly-ensemble-p10-historical.json",
+      "type": "application/geo+json",
+      "title": "Precipitation (pr), monthly ensemble 10th percentile, Historical (1950-2014)"
+    },
+    {
+      "rel": "item",
+      "href": "./pr-monthly-ensemble-p10-ssp245/pr-monthly-ensemble-p10-ssp245.json",
+      "type": "application/geo+json",
+      "title": "Precipitation (pr), monthly ensemble 10th percentile, SSP2-4.5 (2015-2100)"
+    },
+    {
+      "rel": "item",
+      "href": "./pr-monthly-ensemble-p10-ssp585/pr-monthly-ensemble-p10-ssp585.json",
+      "type": "application/geo+json",
+      "title": "Precipitation (pr), monthly ensemble 10th percentile, SSP5-8.5 (2015-2100)"
+    },
+    {
+      "rel": "item",
+      "href": "./pr-monthly-ensemble-p90-historical/pr-monthly-ensemble-p90-historical.json",
+      "type": "application/geo+json",
+      "title": "Precipitation (pr), monthly ensemble 90th percentile, Historical (1950-2014)"
+    },
+    {
+      "rel": "item",
+      "href": "./pr-monthly-ensemble-p90-ssp245/pr-monthly-ensemble-p90-ssp245.json",
+      "type": "application/geo+json",
+      "title": "Precipitation (pr), monthly ensemble 90th percentile, SSP2-4.5 (2015-2100)"
+    },
+    {
+      "rel": "item",
+      "href": "./pr-monthly-ensemble-p90-ssp585/pr-monthly-ensemble-p90-ssp585.json",
+      "type": "application/geo+json",
+      "title": "Precipitation (pr), monthly ensemble 90th percentile, SSP5-8.5 (2015-2100)"
+    }
+  ]
+}

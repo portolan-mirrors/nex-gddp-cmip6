@@ -1,0 +1,86 @@
+{
+  "version": 8,
+  "name": "Change in precipitation, 2070-2099 SSP5-8.5 relative to 1985-2014 (%)",
+  "metadata": {
+    "portolan:description": "Change in precipitation, 2070-2099 SSP5-8.5 relative to 1985-2014 (%): the collection's classed uint8 overview COG, coloured by class with nearest-neighbour resampling. Class 0 (no data) is transparent. Needs maplibre-cog-protocol for the cog:// source.",
+    "portolan:legend": [
+      {
+        "value": 1,
+        "label": "below -40 %",
+        "color": "#734208"
+      },
+      {
+        "value": 2,
+        "label": "-40 to -20 %",
+        "color": "#AD7021"
+      },
+      {
+        "value": 3,
+        "label": "-20 to -10 %",
+        "color": "#D8B46C"
+      },
+      {
+        "value": 4,
+        "label": "-10 to -5 %",
+        "color": "#F3E4BB"
+      },
+      {
+        "value": 5,
+        "label": "-5 to 5 %",
+        "color": "#F4F5F5"
+      },
+      {
+        "value": 6,
+        "label": "5 to 10 %",
+        "color": "#BFE7E1"
+      },
+      {
+        "value": 7,
+        "label": "10 to 20 %",
+        "color": "#70C1B6"
+      },
+      {
+        "value": 8,
+        "label": "20 to 40 %",
+        "color": "#23867E"
+      },
+      {
+        "value": 9,
+        "label": "40 % and above",
+        "color": "#015349"
+      }
+    ]
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "overview": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/nex-gddp-cmip6/pr/overview-change.tif",
+      "attribution": "NEX-GDDP-CMIP6, NASA NEX/NCCS (CC0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "overview",
+      "type": "raster",
+      "source": "overview",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}

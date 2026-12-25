@@ -1,0 +1,622 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/render/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/classification/v2.0.0/schema.json"
+  ],
+  "id": "warming-crossing-year",
+  "title": "Year of crossing 2 degrees of warming (NEX-GDDP-CMIP6 COG)",
+  "description": "NASA's two crossing-year COGs from the NEX-GDDP-CMIP6 COG bucket, one for SSP2-4.5 and one for SSP5-8.5: per 0.25 degree cell, the year the ensemble's average daily temperature is expected to pass the Paris Agreement's 2 degree limit. The values are calendar years from 2005 to 2101. Linked in place. Read the [agent guide](AGENTS.md).",
+  "keywords": [
+    "climate",
+    "climate projections",
+    "CMIP6",
+    "NEX-GDDP-CMIP6",
+    "warming",
+    "Paris Agreement",
+    "2 degrees",
+    "temperature",
+    "NASA"
+  ],
+  "license": "CC0-1.0",
+  "providers": [
+    {
+      "name": "NASA Earth Exchange (NEX), NASA Ames Research Center",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.nasa.gov/nasa-earth-exchange-nex/",
+      "description": "Produced NEX-GDDP-CMIP6 with the Climate Analytics Group (BCSD bias correction and spatial disaggregation of CMIP6 runs) and licenses it CC0."
+    },
+    {
+      "name": "NASA Center for Climate Simulation (NCCS)",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://www.nccs.nasa.gov/services/data-collections/land-based-products/nex-gddp-cmip6",
+      "description": "Distributes the archive and cut the COG subset from the NetCDF files."
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/nex-gddp-cmip6",
+      "email": "nissim@radiant.earth",
+      "description": "Maintains this catalog: the STAC items, the stac-geoparquet indexes, the overviews and the documentation. The COGs and NetCDF files stay in NASA's buckets on the Registry of Open Data on AWS."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Portolan Mirrors",
+      "organization": "Portolan Mirrors",
+      "emails": [
+        {
+          "value": "nissim@radiant.earth"
+        }
+      ],
+      "roles": [
+        "host",
+        "maintainer"
+      ],
+      "links": [
+        {
+          "rel": "about",
+          "href": "https://source.coop/portolan-mirrors/nex-gddp-cmip6",
+          "type": "text/html"
+        }
+      ]
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -60.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2005-01-01T00:00:00Z",
+          "2100-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T22:08:46Z",
+  "sci:doi": "10.7917/OFSG3345",
+  "sci:citation": "Thrasher, B., Wang, W., Michaelis, A. & Nemani, R. (2021). NEX-GDDP-CMIP6. NASA Center for Climate Simulation. https://doi.org/10.7917/OFSG3345",
+  "summaries": {
+    "nexgddp:scenario": [
+      "ssp245",
+      "ssp585"
+    ]
+  },
+  "renders": {
+    "overview-ssp245": {
+      "title": "Year of crossing 2 degrees, SSP2-4.5",
+      "assets": [
+        "overview-ssp245"
+      ],
+      "nodata": 0,
+      "rescale": [
+        [
+          0,
+          10
+        ]
+      ],
+      "colormap": {
+        "0": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "1": [
+          253,
+          227,
+          165,
+          255
+        ],
+        "2": [
+          254,
+          176,
+          120,
+          255
+        ],
+        "3": [
+          249,
+          121,
+          93,
+          255
+        ],
+        "4": [
+          226,
+          77,
+          102,
+          255
+        ],
+        "5": [
+          181,
+          54,
+          122,
+          255
+        ],
+        "6": [
+          136,
+          39,
+          129,
+          255
+        ],
+        "7": [
+          92,
+          22,
+          127,
+          255
+        ],
+        "8": [
+          44,
+          17,
+          95,
+          255
+        ],
+        "9": [
+          8,
+          7,
+          30,
+          255
+        ],
+        "10": [
+          217,
+          217,
+          217,
+          255
+        ]
+      }
+    },
+    "overview-ssp585": {
+      "title": "Year of crossing 2 degrees, SSP5-8.5",
+      "assets": [
+        "overview-ssp585"
+      ],
+      "nodata": 0,
+      "rescale": [
+        [
+          0,
+          10
+        ]
+      ],
+      "colormap": {
+        "0": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "1": [
+          253,
+          227,
+          165,
+          255
+        ],
+        "2": [
+          254,
+          176,
+          120,
+          255
+        ],
+        "3": [
+          249,
+          121,
+          93,
+          255
+        ],
+        "4": [
+          226,
+          77,
+          102,
+          255
+        ],
+        "5": [
+          181,
+          54,
+          122,
+          255
+        ],
+        "6": [
+          136,
+          39,
+          129,
+          255
+        ],
+        "7": [
+          92,
+          22,
+          127,
+          255
+        ],
+        "8": [
+          44,
+          17,
+          95,
+          255
+        ],
+        "9": [
+          8,
+          7,
+          30,
+          255
+        ],
+        "10": [
+          217,
+          217,
+          217,
+          255
+        ]
+      }
+    }
+  },
+  "assets": {
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "title": "Item index (stac-geoparquet)",
+      "table:row_count": 2,
+      "description": "The collection's two items as stac-geoparquet rows.",
+      "file:size": 17355,
+      "file:checksum": "d50110b026a67a559eaa70a357345f20cd40e1"
+    },
+    "overview-ssp245": {
+      "href": "./overview-ssp245.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "overview",
+        "visual"
+      ],
+      "title": "Overview: crossing year, SSP2-4.5",
+      "description": "NASA's crossing-year COG classed by decade on its own 0.25 degree grid, as a uint8 COG (0 is no data). Built by `tools/make_overview.py`.",
+      "start_datetime": "2005-01-01T00:00:00Z",
+      "end_datetime": "2100-12-31T23:59:59Z",
+      "proj:code": "EPSG:4326",
+      "proj:shape": [
+        600,
+        1440
+      ],
+      "proj:transform": [
+        0.25,
+        0.0,
+        -180.0,
+        0.0,
+        -0.25,
+        90.0
+      ],
+      "bands": [
+        {
+          "name": "class",
+          "data_type": "uint8"
+        }
+      ],
+      "nodata": 0,
+      "classification:classes": [
+        {
+          "value": 0,
+          "name": "no-data",
+          "title": "No data",
+          "description": "Ocean, Antarctica south of 60 S, or no value",
+          "nodata": true
+        },
+        {
+          "value": 1,
+          "name": "class-1",
+          "title": "before 2020",
+          "color_hint": "FDE3A5"
+        },
+        {
+          "value": 2,
+          "name": "class-2",
+          "title": "2020 to 2029",
+          "color_hint": "FEB078"
+        },
+        {
+          "value": 3,
+          "name": "class-3",
+          "title": "2030 to 2039",
+          "color_hint": "F9795D"
+        },
+        {
+          "value": 4,
+          "name": "class-4",
+          "title": "2040 to 2049",
+          "color_hint": "E24D66"
+        },
+        {
+          "value": 5,
+          "name": "class-5",
+          "title": "2050 to 2059",
+          "color_hint": "B5367A"
+        },
+        {
+          "value": 6,
+          "name": "class-6",
+          "title": "2060 to 2069",
+          "color_hint": "882781"
+        },
+        {
+          "value": 7,
+          "name": "class-7",
+          "title": "2070 to 2079",
+          "color_hint": "5C167F"
+        },
+        {
+          "value": 8,
+          "name": "class-8",
+          "title": "2080 to 2089",
+          "color_hint": "2C115F"
+        },
+        {
+          "value": 9,
+          "name": "class-9",
+          "title": "2090 to 2100",
+          "color_hint": "08071E"
+        },
+        {
+          "value": 10,
+          "name": "class-not-crossed",
+          "title": "2101 (not crossed by 2100)",
+          "color_hint": "D9D9D9"
+        }
+      ],
+      "file:size": 47510,
+      "file:checksum": "d501107abe5894b6b1cccfb9e88c839ace7dfe"
+    },
+    "style-ssp245": {
+      "href": "./styles/ssp245.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "Year of crossing 2 degrees, SSP2-4.5",
+      "description": "MapLibre style: the `overview-ssp245` COG coloured by decade over Esri World Light Gray. Needs maplibre-cog-protocol.",
+      "file:size": 2207,
+      "file:checksum": "d50110bf9fde62e3256cef39cf9f02f0db797c"
+    },
+    "overview-ssp585": {
+      "href": "./overview-ssp585.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "overview",
+        "visual"
+      ],
+      "title": "Overview: crossing year, SSP5-8.5",
+      "description": "NASA's crossing-year COG classed by decade on its own 0.25 degree grid, as a uint8 COG (0 is no data). Built by `tools/make_overview.py`.",
+      "start_datetime": "2005-01-01T00:00:00Z",
+      "end_datetime": "2100-12-31T23:59:59Z",
+      "proj:code": "EPSG:4326",
+      "proj:shape": [
+        600,
+        1440
+      ],
+      "proj:transform": [
+        0.25,
+        0.0,
+        -180.0,
+        0.0,
+        -0.25,
+        90.0
+      ],
+      "bands": [
+        {
+          "name": "class",
+          "data_type": "uint8"
+        }
+      ],
+      "nodata": 0,
+      "classification:classes": [
+        {
+          "value": 0,
+          "name": "no-data",
+          "title": "No data",
+          "description": "Ocean, Antarctica south of 60 S, or no value",
+          "nodata": true
+        },
+        {
+          "value": 1,
+          "name": "class-1",
+          "title": "before 2020",
+          "color_hint": "FDE3A5"
+        },
+        {
+          "value": 2,
+          "name": "class-2",
+          "title": "2020 to 2029",
+          "color_hint": "FEB078"
+        },
+        {
+          "value": 3,
+          "name": "class-3",
+          "title": "2030 to 2039",
+          "color_hint": "F9795D"
+        },
+        {
+          "value": 4,
+          "name": "class-4",
+          "title": "2040 to 2049",
+          "color_hint": "E24D66"
+        },
+        {
+          "value": 5,
+          "name": "class-5",
+          "title": "2050 to 2059",
+          "color_hint": "B5367A"
+        },
+        {
+          "value": 6,
+          "name": "class-6",
+          "title": "2060 to 2069",
+          "color_hint": "882781"
+        },
+        {
+          "value": 7,
+          "name": "class-7",
+          "title": "2070 to 2079",
+          "color_hint": "5C167F"
+        },
+        {
+          "value": 8,
+          "name": "class-8",
+          "title": "2080 to 2089",
+          "color_hint": "2C115F"
+        },
+        {
+          "value": 9,
+          "name": "class-9",
+          "title": "2090 to 2100",
+          "color_hint": "08071E"
+        },
+        {
+          "value": 10,
+          "name": "class-not-crossed",
+          "title": "2101 (not crossed by 2100)",
+          "color_hint": "D9D9D9"
+        }
+      ],
+      "file:size": 40884,
+      "file:checksum": "d50110b603e370300220958b8b03c38a780203"
+    },
+    "style-ssp585": {
+      "href": "./styles/ssp585.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Year of crossing 2 degrees, SSP5-8.5",
+      "description": "MapLibre style: the `overview-ssp585` COG coloured by decade over Esri World Light Gray. Needs maplibre-cog-protocol.",
+      "file:size": 2207,
+      "file:checksum": "d50110964f191629c795eff70303b20cc21c9c"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Thumbnail: Year of crossing 2 degrees, SSP2-4.5",
+      "description": "The collection's default style rendered at 1024 x 683 in Web Mercator over Esri World Light Gray.",
+      "file:size": 144157,
+      "file:checksum": "d501103012e4f2afd8682dfcc31edbedac3572"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "NEX-GDDP-CMIP6 (Portolan mirror)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/nex-gddp-cmip6/warming-crossing-year/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Crossing year README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Crossing year agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://registry.opendata.aws/nex-gddp-cmip6/",
+      "type": "text/html",
+      "title": "NEX-GDDP-CMIP6 on the Registry of Open Data on AWS (describes the crossing product)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.7917/OFSG3345",
+      "type": "text/html",
+      "title": "NEX-GDDP-CMIP6 dataset DOI"
+    },
+    {
+      "rel": "related",
+      "href": "https://cmip6.surge.sh/",
+      "type": "text/html",
+      "title": "NASA's NEX-GDDP-CMIP6 dashboard, which shows these layers"
+    },
+    {
+      "rel": "related",
+      "href": "../tas/collection.json",
+      "type": "application/json",
+      "title": "Daily near-surface air temperature"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nex-gddp-cmip6/warming-crossing-year/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/nex-gddp-cmip6",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/nex-gddp-cmip6/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/nex-gddp-cmip6",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "type": "text/html",
+      "title": "CC0 1.0 Universal (NASA's statement on the AWS registry)"
+    },
+    {
+      "rel": "item",
+      "href": "./tas-crossing-year-ssp245/tas-crossing-year-ssp245.json",
+      "type": "application/geo+json",
+      "title": "Year of crossing 2 degrees of warming, SSP2-4.5"
+    },
+    {
+      "rel": "item",
+      "href": "./tas-crossing-year-ssp585/tas-crossing-year-ssp585.json",
+      "type": "application/geo+json",
+      "title": "Year of crossing 2 degrees of warming, SSP5-8.5"
+    }
+  ]
+}

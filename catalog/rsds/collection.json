@@ -1,0 +1,545 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/render/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/classification/v2.0.0/schema.json"
+  ],
+  "id": "rsds",
+  "title": "Surface Downwelling Shortwave Radiation (rsds), NEX-GDDP-CMIP6 COGs",
+  "description": "NASA's NEX-GDDP-CMIP6 surface downwelling shortwave radiation (`rsds`, W m-2) at 0.25 degrees, from the COG subset on AWS: 173,004 daily COGs from two CMIP6 models only (GFDL-CM4 and GISS-E2-1-G), historical 1950-2014 and SSP2-4.5 and SSP5-8.5 2015-2100, plus 8,460 monthly ensemble COGs (median, 10th and 90th percentile). The full archive's other models and scenarios exist only as NetCDF and are not indexed here. The COGs and NetCDF files are linked in place in NASA's buckets. Each partition item's stac-geoparquet index lists its COGs. Read the [agent guide](AGENTS.md) before you query.",
+  "keywords": [
+    "climate",
+    "climate projections",
+    "CMIP6",
+    "NEX-GDDP-CMIP6",
+    "downscaling",
+    "bias correction",
+    "BCSD",
+    "NASA",
+    "daily",
+    "0.25 degree",
+    "global",
+    "surface downwelling shortwave flux in air",
+    "rsds"
+  ],
+  "license": "CC0-1.0",
+  "providers": [
+    {
+      "name": "NASA Earth Exchange (NEX), NASA Ames Research Center",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.nasa.gov/nasa-earth-exchange-nex/",
+      "description": "Produced NEX-GDDP-CMIP6 with the Climate Analytics Group (BCSD bias correction and spatial disaggregation of CMIP6 runs) and licenses it CC0."
+    },
+    {
+      "name": "NASA Center for Climate Simulation (NCCS)",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://www.nccs.nasa.gov/services/data-collections/land-based-products/nex-gddp-cmip6",
+      "description": "Distributes the archive and cut the COG subset from the NetCDF files."
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/nex-gddp-cmip6",
+      "email": "nissim@radiant.earth",
+      "description": "Maintains this catalog: the STAC items, the stac-geoparquet indexes, the overviews and the documentation. The COGs and NetCDF files stay in NASA's buckets on the Registry of Open Data on AWS."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Portolan Mirrors",
+      "organization": "Portolan Mirrors",
+      "emails": [
+        {
+          "value": "nissim@radiant.earth"
+        }
+      ],
+      "roles": [
+        "host",
+        "maintainer"
+      ],
+      "links": [
+        {
+          "rel": "about",
+          "href": "https://source.coop/portolan-mirrors/nex-gddp-cmip6",
+          "type": "text/html"
+        }
+      ]
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -60.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1950-01-01T00:00:00Z",
+          "2100-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T22:08:46Z",
+  "sci:doi": "10.7917/OFSG3345",
+  "sci:citation": "Thrasher, B., Wang, W., Michaelis, A. & Nemani, R. (2021). NEX-GDDP-CMIP6. NASA Center for Climate Simulation. https://doi.org/10.7917/OFSG3345",
+  "sci:publications": [
+    {
+      "doi": "10.1038/s41597-022-01393-4",
+      "citation": "Thrasher, B., Wang, W., Michaelis, A., Melton, F., Lee, T. & Nemani, R. (2022). NASA Global Daily Downscaled Projections, CMIP6. Scientific Data 9, 262. https://doi.org/10.1038/s41597-022-01393-4"
+    }
+  ],
+  "summaries": {
+    "nexgddp:model": [
+      "GFDL-CM4",
+      "GISS-E2-1-G"
+    ],
+    "nexgddp:scenario": [
+      "historical",
+      "ssp245",
+      "ssp585"
+    ],
+    "nexgddp:statistic": [
+      "median",
+      "p10",
+      "p90"
+    ],
+    "nexgddp:frequency": [
+      "day",
+      "month"
+    ]
+  },
+  "renders": {
+    "overview-baseline": {
+      "title": "Surface Downwelling Shortwave Radiation, 1985-2014 mean (W m-2)",
+      "assets": [
+        "overview-baseline"
+      ],
+      "nodata": 0,
+      "rescale": [
+        [
+          0,
+          9
+        ]
+      ],
+      "colormap": {
+        "0": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "1": [
+          9,
+          6,
+          31,
+          255
+        ],
+        "2": [
+          50,
+          10,
+          94,
+          255
+        ],
+        "3": [
+          98,
+          20,
+          110,
+          255
+        ],
+        "4": [
+          143,
+          36,
+          105,
+          255
+        ],
+        "5": [
+          188,
+          55,
+          84,
+          255
+        ],
+        "6": [
+          224,
+          85,
+          54,
+          255
+        ],
+        "7": [
+          246,
+          128,
+          19,
+          255
+        ],
+        "8": [
+          251,
+          182,
+          26,
+          255
+        ],
+        "9": [
+          241,
+          236,
+          109,
+          255
+        ]
+      }
+    },
+    "data-daily": {
+      "title": "Daily rsds COGs (magma, 0 to 350 W m-2)",
+      "assets": [
+        "data"
+      ],
+      "colormap_name": "magma",
+      "rescale": [
+        [
+          0,
+          350
+        ]
+      ],
+      "nodata": "nan"
+    },
+    "data-monthly": {
+      "title": "Monthly rsds COGs (magma, 0 to 350 W m-2)",
+      "assets": [
+        "data"
+      ],
+      "colormap_name": "magma",
+      "rescale": [
+        [
+          0,
+          350
+        ]
+      ],
+      "nodata": "nan"
+    }
+  },
+  "assets": {
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "title": "Partition item index (stac-geoparquet)",
+      "description": "The 15 partition items of this collection, one row each. Each row's `assets.data.href` is the COG index of that partition.",
+      "table:row_count": 15,
+      "file:size": 1101269,
+      "file:checksum": "d50110d316b537d6939c816597772af4becfdb"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Thumbnail: Surface Downwelling Shortwave Radiation, 1985-2014 mean (W m-2)",
+      "description": "The collection's default style rendered at 1024 x 683 in Web Mercator over Esri World Light Gray.",
+      "file:size": 135303,
+      "file:checksum": "d50110f88e767a43d2d34eeaba2d7fa3c95049"
+    },
+    "overview-baseline": {
+      "href": "./overview-baseline.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "overview",
+        "visual"
+      ],
+      "title": "Overview: Surface Downwelling Shortwave Radiation, 1985-2014 mean (W m-2)",
+      "description": "The 1985-2014 mean of NASA's monthly ensemble-median rsds COGs (historical experiment, 360 months). Classed into 9 classes on the data's own 0.25 degree grid and stored as a uint8 COG (class 1 to 9, 0 is no data), so it is a picture of the data at full resolution. Read values from the linked COGs. Built by `tools/make_overview.py`.",
+      "start_datetime": "1985-01-01T00:00:00Z",
+      "end_datetime": "2014-12-31T23:59:59Z",
+      "proj:code": "EPSG:4326",
+      "proj:shape": [
+        600,
+        1440
+      ],
+      "proj:transform": [
+        0.25,
+        0.0,
+        -180.0,
+        0.0,
+        -0.25,
+        90.0
+      ],
+      "bands": [
+        {
+          "name": "class",
+          "data_type": "uint8"
+        }
+      ],
+      "nodata": 0,
+      "classification:classes": [
+        {
+          "value": 0,
+          "name": "no-data",
+          "title": "No data",
+          "description": "Ocean, Antarctica south of 60 S, or no value",
+          "nodata": true
+        },
+        {
+          "value": 1,
+          "name": "class-1",
+          "title": "below 120 W m-2",
+          "color_hint": "09061F"
+        },
+        {
+          "value": 2,
+          "name": "class-2",
+          "title": "120 to 140 W m-2",
+          "color_hint": "320A5E"
+        },
+        {
+          "value": 3,
+          "name": "class-3",
+          "title": "140 to 160 W m-2",
+          "color_hint": "62146E"
+        },
+        {
+          "value": 4,
+          "name": "class-4",
+          "title": "160 to 180 W m-2",
+          "color_hint": "8F2469"
+        },
+        {
+          "value": 5,
+          "name": "class-5",
+          "title": "180 to 200 W m-2",
+          "color_hint": "BC3754"
+        },
+        {
+          "value": 6,
+          "name": "class-6",
+          "title": "200 to 220 W m-2",
+          "color_hint": "E05536"
+        },
+        {
+          "value": 7,
+          "name": "class-7",
+          "title": "220 to 240 W m-2",
+          "color_hint": "F68013"
+        },
+        {
+          "value": 8,
+          "name": "class-8",
+          "title": "240 to 260 W m-2",
+          "color_hint": "FBB61A"
+        },
+        {
+          "value": 9,
+          "name": "class-9",
+          "title": "260 W m-2 and above",
+          "color_hint": "F1EC6D"
+        }
+      ],
+      "file:size": 40713,
+      "file:checksum": "d50110c59cd31896594fbcda6cca6fd0c3c200"
+    },
+    "style-baseline": {
+      "href": "./styles/baseline.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "Surface Downwelling Shortwave Radiation, 1985-2014 mean (W m-2)",
+      "description": "MapLibre style: the `overview-baseline` COG coloured by class over Esri World Light Gray. Needs maplibre-cog-protocol.",
+      "file:size": 2173,
+      "file:checksum": "d50110b87ef16b0fe84f06ef39c3d99cf7fb63"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "NEX-GDDP-CMIP6 (Portolan mirror)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/nex-gddp-cmip6/rsds/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "rsds collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "rsds agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://registry.opendata.aws/nex-gddp-cmip6/",
+      "type": "text/html",
+      "title": "NEX-GDDP-CMIP6 on the Registry of Open Data on AWS (licence statement)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.7917/OFSG3345",
+      "type": "text/html",
+      "title": "NEX-GDDP-CMIP6 dataset DOI (NCCS)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6-v2-Tech_Note.pdf",
+      "type": "application/pdf",
+      "title": "NEX-GDDP-CMIP6 v2 Tech Note (NASA)"
+    },
+    {
+      "rel": "related",
+      "href": "../warming-crossing-year/collection.json",
+      "type": "application/json",
+      "title": "Year the 2 degree warming threshold is crossed"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nex-gddp-cmip6/rsds/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/nex-gddp-cmip6",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/nex-gddp-cmip6/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/nex-gddp-cmip6",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "type": "text/html",
+      "title": "CC0 1.0 Universal (NASA's statement on the AWS registry)"
+    },
+    {
+      "rel": "item",
+      "href": "./rsds-daily-gfdl-cm4-historical/rsds-daily-gfdl-cm4-historical.json",
+      "type": "application/geo+json",
+      "title": "Surface Downwelling Shortwave Radiation (rsds), daily, GFDL-CM4, Historical (1950-2014)"
+    },
+    {
+      "rel": "item",
+      "href": "./rsds-daily-gfdl-cm4-ssp245/rsds-daily-gfdl-cm4-ssp245.json",
+      "type": "application/geo+json",
+      "title": "Surface Downwelling Shortwave Radiation (rsds), daily, GFDL-CM4, SSP2-4.5 (2015-2100)"
+    },
+    {
+      "rel": "item",
+      "href": "./rsds-daily-gfdl-cm4-ssp585/rsds-daily-gfdl-cm4-ssp585.json",
+      "type": "application/geo+json",
+      "title": "Surface Downwelling Shortwave Radiation (rsds), daily, GFDL-CM4, SSP5-8.5 (2015-2100)"
+    },
+    {
+      "rel": "item",
+      "href": "./rsds-daily-giss-e2-1-g-historical/rsds-daily-giss-e2-1-g-historical.json",
+      "type": "application/geo+json",
+      "title": "Surface Downwelling Shortwave Radiation (rsds), daily, GISS-E2-1-G, Historical (1950-2014)"
+    },
+    {
+      "rel": "item",
+      "href": "./rsds-daily-giss-e2-1-g-ssp245/rsds-daily-giss-e2-1-g-ssp245.json",
+      "type": "application/geo+json",
+      "title": "Surface Downwelling Shortwave Radiation (rsds), daily, GISS-E2-1-G, SSP2-4.5 (2015-2100)"
+    },
+    {
+      "rel": "item",
+      "href": "./rsds-daily-giss-e2-1-g-ssp585/rsds-daily-giss-e2-1-g-ssp585.json",
+      "type": "application/geo+json",
+      "title": "Surface Downwelling Shortwave Radiation (rsds), daily, GISS-E2-1-G, SSP5-8.5 (2015-2100)"
+    },
+    {
+      "rel": "item",
+      "href": "./rsds-monthly-ensemble-median-historical/rsds-monthly-ensemble-median-historical.json",
+      "type": "application/geo+json",
+      "title": "Surface Downwelling Shortwave Radiation (rsds), monthly ensemble median, Historical (1950-2014)"
+    },
+    {
+      "rel": "item",
+      "href": "./rsds-monthly-ensemble-median-ssp245/rsds-monthly-ensemble-median-ssp245.json",
+      "type": "application/geo+json",
+      "title": "Surface Downwelling Shortwave Radiation (rsds), monthly ensemble median, SSP2-4.5 (2015-2100)"
+    },
+    {
+      "rel": "item",
+      "href": "./rsds-monthly-ensemble-median-ssp585/rsds-monthly-ensemble-median-ssp585.json",
+      "type": "application/geo+json",
+      "title": "Surface Downwelling Shortwave Radiation (rsds), monthly ensemble median, SSP5-8.5 (2015-2100)"
+    },
+    {
+      "rel": "item",
+      "href": "./rsds-monthly-ensemble-p10-historical/rsds-monthly-ensemble-p10-historical.json",
+      "type": "application/geo+json",
+      "title": "Surface Downwelling Shortwave Radiation (rsds), monthly ensemble 10th percentile, Historical (1950-2014)"
+    },
+    {
+      "rel": "item",
+      "href": "./rsds-monthly-ensemble-p10-ssp245/rsds-monthly-ensemble-p10-ssp245.json",
+      "type": "application/geo+json",
+      "title": "Surface Downwelling Shortwave Radiation (rsds), monthly ensemble 10th percentile, SSP2-4.5 (2015-2100)"
+    },
+    {
+      "rel": "item",
+      "href": "./rsds-monthly-ensemble-p10-ssp585/rsds-monthly-ensemble-p10-ssp585.json",
+      "type": "application/geo+json",
+      "title": "Surface Downwelling Shortwave Radiation (rsds), monthly ensemble 10th percentile, SSP5-8.5 (2015-2100)"
+    },
+    {
+      "rel": "item",
+      "href": "./rsds-monthly-ensemble-p90-historical/rsds-monthly-ensemble-p90-historical.json",
+      "type": "application/geo+json",
+      "title": "Surface Downwelling Shortwave Radiation (rsds), monthly ensemble 90th percentile, Historical (1950-2014)"
+    },
+    {
+      "rel": "item",
+      "href": "./rsds-monthly-ensemble-p90-ssp245/rsds-monthly-ensemble-p90-ssp245.json",
+      "type": "application/geo+json",
+      "title": "Surface Downwelling Shortwave Radiation (rsds), monthly ensemble 90th percentile, SSP2-4.5 (2015-2100)"
+    },
+    {
+      "rel": "item",
+      "href": "./rsds-monthly-ensemble-p90-ssp585/rsds-monthly-ensemble-p90-ssp585.json",
+      "type": "application/geo+json",
+      "title": "Surface Downwelling Shortwave Radiation (rsds), monthly ensemble 90th percentile, SSP5-8.5 (2015-2100)"
+    }
+  ]
+}

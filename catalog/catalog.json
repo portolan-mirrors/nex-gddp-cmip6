@@ -2,15 +2,22 @@
   "type": "Catalog",
   "stac_version": "1.1.0",
   "stac_extensions": [
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json"
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
   ],
-  "id": "example-catalog",
-  "title": "Example Catalog",
-  "description": "TODO(setup): one or two sentences saying what this catalog holds, who produced the data, and who it is for. A person and an agent both read this first.",
+  "id": "nex-gddp-cmip6",
+  "title": "NEX-GDDP-CMIP6 downscaled climate projections",
+  "description": "A Portolan mirror of NASA's NEX-GDDP-CMIP6 COG subset on AWS: 1,633,105 COGs of nine daily variables at 0.25 degrees from two CMIP6 models (GFDL-CM4, GISS-E2-1-G), 1950-2100, historical, SSP2-4.5 and SSP5-8.5, with monthly ensemble statistics and the year 2 degrees of warming is crossed. Linked in place, with the NetCDF files they came from. CC0. Read the [agent guide](AGENTS.md) before you query.",
+  "updated": "2026-12-25T22:08:46Z",
   "links": [
     {
       "rel": "root",
       "href": "./catalog.json",
+      "type": "application/json",
+      "title": "NEX-GDDP-CMIP6 (Portolan mirror)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/nex-gddp-cmip6/catalog.json",
       "type": "application/json"
     },
     {
@@ -26,14 +33,124 @@
       "title": "Catalog agent guide"
     },
     {
+      "rel": "child",
+      "href": "./hurs/collection.json",
+      "type": "application/json",
+      "title": "Near-Surface Relative Humidity (hurs)"
+    },
+    {
+      "rel": "child",
+      "href": "./huss/collection.json",
+      "type": "application/json",
+      "title": "Near-Surface Specific Humidity (huss)"
+    },
+    {
+      "rel": "child",
+      "href": "./pr/collection.json",
+      "type": "application/json",
+      "title": "Precipitation (pr)"
+    },
+    {
+      "rel": "child",
+      "href": "./rlds/collection.json",
+      "type": "application/json",
+      "title": "Surface Downwelling Longwave Radiation (rlds)"
+    },
+    {
+      "rel": "child",
+      "href": "./rsds/collection.json",
+      "type": "application/json",
+      "title": "Surface Downwelling Shortwave Radiation (rsds)"
+    },
+    {
+      "rel": "child",
+      "href": "./sfcwind/collection.json",
+      "type": "application/json",
+      "title": "Daily-Mean Near-Surface Wind Speed (sfcWind)"
+    },
+    {
+      "rel": "child",
+      "href": "./tas/collection.json",
+      "type": "application/json",
+      "title": "Daily Near-Surface Air Temperature (tas)"
+    },
+    {
+      "rel": "child",
+      "href": "./tasmax/collection.json",
+      "type": "application/json",
+      "title": "Daily Maximum Near-Surface Air Temperature (tasmax)"
+    },
+    {
+      "rel": "child",
+      "href": "./tasmin/collection.json",
+      "type": "application/json",
+      "title": "Daily Minimum Near-Surface Air Temperature (tasmin)"
+    },
+    {
+      "rel": "child",
+      "href": "./warming-crossing-year/collection.json",
+      "type": "application/json",
+      "title": "Year of crossing 2 degrees of warming"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nex-gddp-cmip6/catalog.json",
+      "type": "text/html",
+      "title": "Open in the Portolan data browser"
+    },
+    {
       "rel": "vcs",
-      "href": "https://github.com/TODO(setup)",
+      "href": "https://github.com/portolan-mirrors/nex-gddp-cmip6",
+      "type": "text/html",
       "title": "Source repository"
     },
     {
       "rel": "issues",
-      "href": "https://github.com/TODO(setup)/issues",
-      "title": "Issue tracker"
+      "href": "https://github.com/portolan-mirrors/nex-gddp-cmip6/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/nex-gddp-cmip6",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "type": "text/html",
+      "title": "CC0 1.0 Universal (NASA's statement on the AWS registry)"
+    },
+    {
+      "rel": "via",
+      "href": "https://registry.opendata.aws/nex-gddp-cmip6/",
+      "type": "text/html",
+      "title": "NEX-GDDP-CMIP6 on the Registry of Open Data on AWS"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.7917/OFSG3345",
+      "type": "text/html",
+      "title": "Dataset DOI"
+    },
+    {
+      "rel": "related",
+      "href": "https://github.com/portolan-sdi/portolan-data/issues/109",
+      "type": "text/html",
+      "title": "Tracking issue portolan-data#109"
+    },
+    {
+      "rel": "related",
+      "href": "https://planetarycomputer.microsoft.com/dataset/nasa-nex-gddp-cmip6",
+      "type": "text/html",
+      "title": "Microsoft Planetary Computer's copy of the NetCDF archive (Azure)"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/logo.png",
+      "type": "image/png",
+      "title": "Portolan Mirrors logo"
     }
   ]
 }

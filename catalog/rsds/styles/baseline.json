@@ -1,0 +1,86 @@
+{
+  "version": 8,
+  "name": "Surface Downwelling Shortwave Radiation, 1985-2014 mean (W m-2)",
+  "metadata": {
+    "portolan:description": "Surface Downwelling Shortwave Radiation, 1985-2014 mean (W m-2): the collection's classed uint8 overview COG, coloured by class with nearest-neighbour resampling. Class 0 (no data) is transparent. Needs maplibre-cog-protocol for the cog:// source.",
+    "portolan:legend": [
+      {
+        "value": 1,
+        "label": "below 120 W m-2",
+        "color": "#09061F"
+      },
+      {
+        "value": 2,
+        "label": "120 to 140 W m-2",
+        "color": "#320A5E"
+      },
+      {
+        "value": 3,
+        "label": "140 to 160 W m-2",
+        "color": "#62146E"
+      },
+      {
+        "value": 4,
+        "label": "160 to 180 W m-2",
+        "color": "#8F2469"
+      },
+      {
+        "value": 5,
+        "label": "180 to 200 W m-2",
+        "color": "#BC3754"
+      },
+      {
+        "value": 6,
+        "label": "200 to 220 W m-2",
+        "color": "#E05536"
+      },
+      {
+        "value": 7,
+        "label": "220 to 240 W m-2",
+        "color": "#F68013"
+      },
+      {
+        "value": 8,
+        "label": "240 to 260 W m-2",
+        "color": "#FBB61A"
+      },
+      {
+        "value": 9,
+        "label": "260 W m-2 and above",
+        "color": "#F1EC6D"
+      }
+    ]
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "overview": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/nex-gddp-cmip6/rsds/overview-baseline.tif",
+      "attribution": "NEX-GDDP-CMIP6, NASA NEX/NCCS (CC0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "overview",
+      "type": "raster",
+      "source": "overview",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}

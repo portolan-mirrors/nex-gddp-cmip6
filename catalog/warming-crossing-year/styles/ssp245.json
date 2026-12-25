@@ -1,0 +1,91 @@
+{
+  "version": 8,
+  "name": "Year of crossing 2 degrees, SSP2-4.5",
+  "metadata": {
+    "portolan:description": "Year of crossing 2 degrees, SSP2-4.5: the collection's classed uint8 overview COG, coloured by class with nearest-neighbour resampling. Class 0 (no data) is transparent. Needs maplibre-cog-protocol for the cog:// source.",
+    "portolan:legend": [
+      {
+        "value": 1,
+        "label": "before 2020",
+        "color": "#FDE3A5"
+      },
+      {
+        "value": 2,
+        "label": "2020 to 2029",
+        "color": "#FEB078"
+      },
+      {
+        "value": 3,
+        "label": "2030 to 2039",
+        "color": "#F9795D"
+      },
+      {
+        "value": 4,
+        "label": "2040 to 2049",
+        "color": "#E24D66"
+      },
+      {
+        "value": 5,
+        "label": "2050 to 2059",
+        "color": "#B5367A"
+      },
+      {
+        "value": 6,
+        "label": "2060 to 2069",
+        "color": "#882781"
+      },
+      {
+        "value": 7,
+        "label": "2070 to 2079",
+        "color": "#5C167F"
+      },
+      {
+        "value": 8,
+        "label": "2080 to 2089",
+        "color": "#2C115F"
+      },
+      {
+        "value": 9,
+        "label": "2090 to 2100",
+        "color": "#08071E"
+      },
+      {
+        "value": 10,
+        "label": "2101 (not crossed by 2100)",
+        "color": "#D9D9D9"
+      }
+    ]
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "overview": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/nex-gddp-cmip6/warming-crossing-year/overview-ssp245.tif",
+      "attribution": "NEX-GDDP-CMIP6, NASA NEX/NCCS (CC0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "overview",
+      "type": "raster",
+      "source": "overview",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}

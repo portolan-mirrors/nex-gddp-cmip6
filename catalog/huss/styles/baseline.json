@@ -1,0 +1,86 @@
+{
+  "version": 8,
+  "name": "Near-Surface Specific Humidity, 1985-2014 mean (g/kg)",
+  "metadata": {
+    "portolan:description": "Near-Surface Specific Humidity, 1985-2014 mean (g/kg): the collection's classed uint8 overview COG, coloured by class with nearest-neighbour resampling. Class 0 (no data) is transparent. Needs maplibre-cog-protocol for the cog:// source.",
+    "portolan:legend": [
+      {
+        "value": 1,
+        "label": "below 1 g/kg",
+        "color": "#734208"
+      },
+      {
+        "value": 2,
+        "label": "1 to 2 g/kg",
+        "color": "#AD7021"
+      },
+      {
+        "value": 3,
+        "label": "2 to 3 g/kg",
+        "color": "#D8B46C"
+      },
+      {
+        "value": 4,
+        "label": "3 to 4 g/kg",
+        "color": "#F3E4BB"
+      },
+      {
+        "value": 5,
+        "label": "4 to 6 g/kg",
+        "color": "#F4F5F5"
+      },
+      {
+        "value": 6,
+        "label": "6 to 8 g/kg",
+        "color": "#BFE7E1"
+      },
+      {
+        "value": 7,
+        "label": "8 to 12 g/kg",
+        "color": "#70C1B6"
+      },
+      {
+        "value": 8,
+        "label": "12 to 16 g/kg",
+        "color": "#23867E"
+      },
+      {
+        "value": 9,
+        "label": "16 g/kg and above",
+        "color": "#015349"
+      }
+    ]
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "overview": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/nex-gddp-cmip6/huss/overview-baseline.tif",
+      "attribution": "NEX-GDDP-CMIP6, NASA NEX/NCCS (CC0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "overview",
+      "type": "raster",
+      "source": "overview",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}

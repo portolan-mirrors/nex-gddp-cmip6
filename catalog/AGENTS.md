@@ -1,37 +1,22 @@
-# AGENTS.md — Example Catalog
+# Agent guide: NEX-GDDP-CMIP6
 
-Guidance for AI agents and automated clients working with this catalog.
+1,633,105 COGs, all in `https://nex-gddp-cmip6-cog.s3.us-west-2.amazonaws.com`, linked in place. Item JSON exists only for partitions. To find COGs, read a partition's `cogs.parquet` (stac-geoparquet) with DuckDB or rustac, never crawl.
 
-**One rule survives every edit to this file.** Every claim here is either quoted
-from a source or measured from the data. If you cannot point at where a fact
-came from, it does not belong in this file. An agent acting on an invented join
-key or an invented column name produces a confident wrong answer, and nothing
-downstream catches it.
+Partition index URL pattern:
 
-## What this catalog holds
+- daily: `https://data.source.coop/portolan-mirrors/nex-gddp-cmip6/<var>/<var>-daily-<model lower case>-<scenario>/cogs.parquet`, model `gfdl-cm4` or `giss-e2-1-g`, scenario `historical`, `ssp245` or `ssp585`;
+- monthly: `https://data.source.coop/portolan-mirrors/nex-gddp-cmip6/<var>/<var>-monthly-ensemble-<median|p10|p90>-<scenario>/cogs.parquet`.
 
-TODO(setup): the collections, and what each one covers. Name the public root
-URL so a client that arrived here by another route can orient itself.
+`<var>` is the collection id: `hurs`, `huss`, `pr`, `rlds`, `rsds`, `sfcwind`, `tas`, `tasmax`, `tasmin`. The CMIP6 name `sfcWind` is collection `sfcwind`.
 
-## How to read it
+```sql
+SELECT id, assets.data.href AS cog, assets.source.href AS netcdf
+FROM read_parquet('https://data.source.coop/portolan-mirrors/nex-gddp-cmip6/tasmax/tasmax-daily-gfdl-cm4-ssp245/cogs.parquet')
+WHERE "nexgddp:year" = 2050
+ORDER BY datetime
+LIMIT 3;
+```
 
-TODO(setup): one worked query per format you publish, each one run against the
-published files before it was written down.
+Units: temperatures in K, `pr` in kg m-2 s-1 daily and mm per month in the monthly COGs, `huss` in kg/kg, `hurs` in percent, radiation in W m-2, wind in m s-1.
 
-## Join keys
-
-TODO(setup): the columns that join collections to each other, and their types.
-State which side is unique. If no two collections join, say that instead.
-
-## Quirks that produce silently wrong answers
-
-TODO(setup): the traps. A projection that is not WGS84, so lengths come out in
-feet. A column whose name differs from the one the source documentation uses. A
-category field with inconsistent casing. A geometry column that GDAL names
-`geometry_bbox` where the query you copied says `bbox`. These are the entries
-that earn this file, so write them as you find them.
-
-## Structure
-
-Assets and structural links resolve relative to the object that carries them.
-Catalogs here carry no `self` link, so a client tracks its own location.
+Two models only. The monthly ensemble statistics do not come from just those two. Each collection's AGENTS.md lists its traps and gaps.

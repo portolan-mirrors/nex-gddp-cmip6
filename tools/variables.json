@@ -1,0 +1,289 @@
+{
+ "variables": {
+  "hurs": {
+   "long_name": "Near-Surface Relative Humidity",
+   "standard_name": "relative_humidity",
+   "unit": "%",
+   "cell_methods": "area: time: mean",
+   "overview": {
+    "baseline": {
+     "unit": "%",
+     "edges": [
+      30,
+      40,
+      50,
+      60,
+      70,
+      75,
+      80,
+      85
+     ],
+     "colors": "BrBG"
+    }
+   },
+   "monthly_unit": "%"
+  },
+  "huss": {
+   "long_name": "Near-Surface Specific Humidity",
+   "standard_name": "specific_humidity",
+   "unit": "1",
+   "unit_note": "kg kg-1 (dimensionless mass fraction)",
+   "cell_methods": "area: time: mean",
+   "overview": {
+    "baseline": {
+     "unit": "g/kg",
+     "transform": "scale",
+     "scale": 1000,
+     "edges": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      12,
+      16
+     ],
+     "colors": "BrBG"
+    }
+   },
+   "monthly_unit": "1"
+  },
+  "pr": {
+   "long_name": "Precipitation",
+   "standard_name": "precipitation_flux",
+   "unit": "kg m-2 s-1",
+   "unit_note": "multiply by 86400 for mm per day",
+   "cell_methods": "area: time: mean",
+   "overview": {
+    "baseline": {
+     "unit": "mm/month",
+     "edges": [
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "colors": "YlGnBu"
+    },
+    "change": {
+     "unit": "%",
+     "transform": "percent",
+     "min_base": 1.157e-06,
+     "edges": [
+      -40,
+      -20,
+      -10,
+      -5,
+      5,
+      10,
+      20,
+      40
+     ],
+     "colors": "BrBG"
+    }
+   },
+   "monthly_unit": "mm/month",
+   "monthly_unit_note": "measured: the monthly ensemble COGs hold monthly totals in mm (their magnitude matches the sum of daily pr x 86400 over the month), not the daily COGs' kg m-2 s-1"
+  },
+  "rlds": {
+   "long_name": "Surface Downwelling Longwave Radiation",
+   "standard_name": "surface_downwelling_longwave_flux_in_air",
+   "unit": "W m-2",
+   "cell_methods": "area: time: mean",
+   "overview": {
+    "baseline": {
+     "unit": "W m-2",
+     "edges": [
+      200,
+      225,
+      250,
+      275,
+      300,
+      325,
+      350,
+      375
+     ],
+     "colors": "inferno"
+    }
+   },
+   "monthly_unit": "W m-2"
+  },
+  "rsds": {
+   "long_name": "Surface Downwelling Shortwave Radiation",
+   "standard_name": "surface_downwelling_shortwave_flux_in_air",
+   "unit": "W m-2",
+   "cell_methods": "area: time: mean",
+   "overview": {
+    "baseline": {
+     "unit": "W m-2",
+     "edges": [
+      120,
+      140,
+      160,
+      180,
+      200,
+      220,
+      240,
+      260
+     ],
+     "colors": "inferno"
+    }
+   },
+   "monthly_unit": "W m-2"
+  },
+  "sfcWind": {
+   "long_name": "Daily-Mean Near-Surface Wind Speed",
+   "standard_name": "wind_speed",
+   "unit": "m s-1",
+   "cell_methods": "time: mean",
+   "overview": {
+    "baseline": {
+     "unit": "m s-1",
+     "edges": [
+      1,
+      1.5,
+      2,
+      2.5,
+      3,
+      3.5,
+      4,
+      5
+     ],
+     "colors": "PuBu"
+    }
+   },
+   "monthly_unit": "m s-1"
+  },
+  "tas": {
+   "long_name": "Daily Near-Surface Air Temperature",
+   "standard_name": "air_temperature",
+   "unit": "K",
+   "unit_note": "subtract 273.15 for degrees C",
+   "cell_methods": "area: time: mean",
+   "overview": {
+    "baseline": {
+     "unit": "°C",
+     "transform": "offset",
+     "offset": -273.15,
+     "edges": [
+      -20,
+      -10,
+      -5,
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+     ],
+     "colors": "RdYlBu_r"
+    },
+    "change": {
+     "unit": "K",
+     "transform": "difference",
+     "edges": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "colors": "YlOrRd"
+    }
+   },
+   "monthly_unit": "K"
+  },
+  "tasmax": {
+   "long_name": "Daily Maximum Near-Surface Air Temperature",
+   "standard_name": "air_temperature",
+   "unit": "K",
+   "unit_note": "subtract 273.15 for degrees C",
+   "cell_methods": "area: mean time: maximum",
+   "overview": {
+    "baseline": {
+     "unit": "°C",
+     "transform": "offset",
+     "offset": -273.15,
+     "edges": [
+      -15,
+      -5,
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+     ],
+     "colors": "RdYlBu_r"
+    },
+    "change": {
+     "unit": "K",
+     "transform": "difference",
+     "edges": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "colors": "YlOrRd"
+    }
+   },
+   "monthly_unit": "K"
+  },
+  "tasmin": {
+   "long_name": "Daily Minimum Near-Surface Air Temperature",
+   "standard_name": "air_temperature",
+   "unit": "K",
+   "unit_note": "subtract 273.15 for degrees C",
+   "cell_methods": "area: mean time: minimum",
+   "overview": {
+    "baseline": {
+     "unit": "°C",
+     "transform": "offset",
+     "offset": -273.15,
+     "edges": [
+      -25,
+      -15,
+      -10,
+      -5,
+      0,
+      5,
+      10,
+      15,
+      20
+     ],
+     "colors": "RdYlBu_r"
+    },
+    "change": {
+     "unit": "K",
+     "transform": "difference",
+     "edges": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "colors": "YlOrRd"
+    }
+   },
+   "monthly_unit": "K"
+  }
+ }
+}

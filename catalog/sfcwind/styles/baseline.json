@@ -1,0 +1,86 @@
+{
+  "version": 8,
+  "name": "Daily-Mean Near-Surface Wind Speed, 1985-2014 mean (m s-1)",
+  "metadata": {
+    "portolan:description": "Daily-Mean Near-Surface Wind Speed, 1985-2014 mean (m s-1): the collection's classed uint8 overview COG, coloured by class with nearest-neighbour resampling. Class 0 (no data) is transparent. Needs maplibre-cog-protocol for the cog:// source.",
+    "portolan:legend": [
+      {
+        "value": 1,
+        "label": "below 1 m s-1",
+        "color": "#F7F0F7"
+      },
+      {
+        "value": 2,
+        "label": "1 to 1.5 m s-1",
+        "color": "#E3E0EE"
+      },
+      {
+        "value": 3,
+        "label": "1.5 to 2 m s-1",
+        "color": "#C6CCE3"
+      },
+      {
+        "value": 4,
+        "label": "2 to 2.5 m s-1",
+        "color": "#A1BBDA"
+      },
+      {
+        "value": 5,
+        "label": "2.5 to 3 m s-1",
+        "color": "#73A9CF"
+      },
+      {
+        "value": 6,
+        "label": "3 to 3.5 m s-1",
+        "color": "#3D93C2"
+      },
+      {
+        "value": 7,
+        "label": "3.5 to 4 m s-1",
+        "color": "#1077B4"
+      },
+      {
+        "value": 8,
+        "label": "4 to 5 m s-1",
+        "color": "#046198"
+      },
+      {
+        "value": 9,
+        "label": "5 m s-1 and above",
+        "color": "#03476F"
+      }
+    ]
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "overview": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/nex-gddp-cmip6/sfcwind/overview-baseline.tif",
+      "attribution": "NEX-GDDP-CMIP6, NASA NEX/NCCS (CC0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "overview",
+      "type": "raster",
+      "source": "overview",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}

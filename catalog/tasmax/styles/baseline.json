@@ -1,0 +1,91 @@
+{
+  "version": 8,
+  "name": "Daily Maximum Near-Surface Air Temperature, 1985-2014 mean (°C)",
+  "metadata": {
+    "portolan:description": "Daily Maximum Near-Surface Air Temperature, 1985-2014 mean (°C): the collection's classed uint8 overview COG, coloured by class with nearest-neighbour resampling. Class 0 (no data) is transparent. Needs maplibre-cog-protocol for the cog:// source.",
+    "portolan:legend": [
+      {
+        "value": 1,
+        "label": "below -15 °C",
+        "color": "#3A54A4"
+      },
+      {
+        "value": 2,
+        "label": "-15 to -5 °C",
+        "color": "#5C90C2"
+      },
+      {
+        "value": 3,
+        "label": "-5 to 0 °C",
+        "color": "#90C3DD"
+      },
+      {
+        "value": 4,
+        "label": "0 to 5 °C",
+        "color": "#C5E6F0"
+      },
+      {
+        "value": 5,
+        "label": "5 to 10 °C",
+        "color": "#F0F9DB"
+      },
+      {
+        "value": 6,
+        "label": "10 to 15 °C",
+        "color": "#FFF0A8"
+      },
+      {
+        "value": 7,
+        "label": "15 to 20 °C",
+        "color": "#FDC778"
+      },
+      {
+        "value": 8,
+        "label": "20 to 25 °C",
+        "color": "#F88C51"
+      },
+      {
+        "value": 9,
+        "label": "25 to 30 °C",
+        "color": "#E54E35"
+      },
+      {
+        "value": 10,
+        "label": "30 °C and above",
+        "color": "#BD1726"
+      }
+    ]
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "overview": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/nex-gddp-cmip6/tasmax/overview-baseline.tif",
+      "attribution": "NEX-GDDP-CMIP6, NASA NEX/NCCS (CC0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "overview",
+      "type": "raster",
+      "source": "overview",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}
