@@ -42,6 +42,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -350,6 +351,45 @@ def is_transient(exc) -> bool:
                for e in exception_chain(exc) for t in type(e).__mro__)
 
 
+def absent_assets(publish_dir: Path, prefix: str) -> list[tuple[str, int, str]]:
+    """(key, file:size, MD5) of each local-href collection asset this
+    checkout does not hold: an overview COG built on another machine, whose
+    size and MD5 come from tools/overviews.json."""
+    out = []
+    for coll in sorted(publish_dir.glob("*/collection.json")):
+        doc = json.loads(coll.read_text())
+        for a in doc.get("assets", {}).values():
+            href = a.get("href", "")
+            if not href.startswith("./") or "file:checksum" not in a:
+                continue
+            path = coll.parent / href[2:]
+            if not path.exists():
+                rel = path.relative_to(publish_dir).as_posix()
+                out.append((f"{prefix}/{rel}", a["file:size"], a["file:checksum"][6:]))
+    return out
+
+
+def unpublished_assets(absent: list[tuple[str, int, str]], bucket: str,
+                       config: dict[str, str]) -> list[str]:
+    """The absent assets whose bucket copy is missing or does not match the
+    size and MD5 the metadata about to be published declares."""
+    if not absent:
+        return []
+    client = s3_client(aws_session(config), config)
+    bad = []
+    for key, size, digest in absent:
+        try:
+            head = client.head_object(Bucket=bucket, Key=key)
+        except Exception as exc:  # noqa: BLE001 - missing or unreadable
+            bad.append(f"{key}: not readable in the bucket ({status_of(exc) or exc})")
+            continue
+        etag = head["ETag"].strip('"')
+        remote = head.get("Metadata", {}).get("md5") or (None if is_multipart(etag) else etag)
+        if head["ContentLength"] != size or remote != digest:
+            bad.append(f"{key}: the bucket copy is not the file the metadata declares")
+    return bad
+
+
 def remote_index(
     bucket: str, prefix: str, config: dict[str, str]
 ) -> dict[str, tuple[int, str]]:
@@ -501,6 +541,19 @@ def main() -> int:
     uploads = collect_uploads(config)
     if not uploads:
         print(f"nothing under {config['publish_dir']}/ to publish",
+              file=sys.stderr)
+        return 1
+
+    # An asset this checkout lacks (an overview built on the VM) must already
+    # be in the bucket exactly as declared, or new labels and checksums would
+    # go out over old pixels.
+    bad = unpublished_assets(absent_assets(ROOT / config["publish_dir"], prefix), bucket, config)
+    if bad:
+        print("refusing to publish metadata for files the bucket does not hold:",
+              file=sys.stderr)
+        for problem in bad:
+            print(f"  {problem}", file=sys.stderr)
+        print("publish from the machine that built them (tools/make_overview.py).",
               file=sys.stderr)
         return 1
 

@@ -10,7 +10,8 @@
    ``$GITHUB_OUTPUT``.
 4. Otherwise list both buckets in full, rebuild the overviews whose sources
    changed (and their thumbnails), and rebuild the tree. Write
-   ``changed=true``. Publishing is the caller's step (tools/publish.py, then
+   ``changed=true`` when a tracked file changed (or with ``--force``), and
+   ``changed=state`` when only the probe state moved. Publishing is the caller's step (tools/publish.py, then
    tools/publish_state.py), so a failed gate publishes nothing.
 
     python tools/sync.py [--local-state] [--full] [--force]
@@ -29,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_catalog  # noqa: E402
 import make_overview  # noqa: E402
 import upstream  # noqa: E402
-from common import STATE  # noqa: E402
+from common import ROOT, STATE  # noqa: E402
 
 
 def fingerprint(path: Path) -> set[tuple]:
@@ -74,13 +75,6 @@ def main() -> int:
     diff = {n: (len(after[n] - before[n]), len(before[n] - after[n])) for n in before}
     for n, (added, removed) in diff.items():
         print(f"{n}: {added} new or replaced, {removed} gone")
-    if not a.force and all(x == (0, 0) for x in diff.values()):
-        # The probe saw a change that touches nothing this catalog indexes
-        # (say, a NetCDF index revised for another model). Keep the new probe
-        # state so the next run does not see it again.
-        print("no indexed file changed; only the probe state moves")
-        output(changed="state")
-        return 0
     rebuilt = make_overview.run(force=a.force)
     if rebuilt:
         import subprocess
@@ -88,9 +82,27 @@ def main() -> int:
         subprocess.run([sys.executable, str(Path(__file__).with_name("make_thumbnail.py")), *rebuilt],
                        check=True)
     print(json.dumps(build_catalog.build()))
+    # The listings can equal the downloaded ones and the tree still be new:
+    # a run that published but failed before its commit leaves main behind
+    # the bucket. So the tracked tree decides, not the listing diff.
+    if not a.force and not rebuilt and not tracked_drift():
+        # The probe saw a change that touches nothing this catalog indexes
+        # (say, a NetCDF index revised for another model). Keep the new probe
+        # state so the next run does not see it again.
+        print("the tracked tree is unchanged; only the probe state moves")
+        output(changed="state")
+        return 0
     output(changed="true")
     return 0
 
+
+def tracked_drift() -> list[str]:
+    """Tracked catalog files, overview records and stamps the build changed."""
+    import subprocess
+    out = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all", "--",
+                          "catalog/", "tools/overviews.json", "tools/updated.json"],
+                         cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return out.splitlines()
 
 if __name__ == "__main__":
     sys.exit(main())
