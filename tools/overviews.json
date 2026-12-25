@@ -49,6 +49,12 @@
    "unit": "%"
   },
   "ssp585_years": [],
+  "stats": {
+   "cells": 265272,
+   "median": 79.176,
+   "p5": 29.615,
+   "p95": 90.042
+  },
   "version": 1
  },
  "huss-baseline": {
@@ -77,6 +83,12 @@
    "unit": "g/kg"
   },
   "ssp585_years": [],
+  "stats": {
+   "cells": 265272,
+   "median": 5.493,
+   "p5": 1.706,
+   "p95": 18.817
+  },
   "version": 1
  },
  "pr-baseline": {
@@ -103,6 +115,12 @@
    "unit": "mm/month"
   },
   "ssp585_years": [],
+  "stats": {
+   "cells": 265272,
+   "median": 38.57,
+   "p5": 2.154,
+   "p95": 175.813
+  },
   "version": 1
  },
  "pr-change": {
@@ -162,6 +180,12 @@
    2098,
    2099
   ],
+  "stats": {
+   "cells": 258755,
+   "median": 12.016,
+   "p5": -22.366,
+   "p95": 65.969
+  },
   "version": 1
  },
  "rlds-baseline": {
@@ -188,6 +212,12 @@
    "unit": "W m-2"
   },
   "ssp585_years": [],
+  "stats": {
+   "cells": 265272,
+   "median": 288.459,
+   "p5": 189.059,
+   "p95": 406.205
+  },
   "version": 1
  },
  "rsds-baseline": {
@@ -214,6 +244,12 @@
    "unit": "W m-2"
   },
   "ssp585_years": [],
+  "stats": {
+   "cells": 265272,
+   "median": 200.475,
+   "p5": 126.354,
+   "p95": 276.602
+  },
   "version": 1
  },
  "sfcWind-baseline": {
@@ -240,6 +276,12 @@
    "unit": "m s-1"
   },
   "ssp585_years": [],
+  "stats": {
+   "cells": 265272,
+   "median": 3.208,
+   "p5": 1.247,
+   "p95": 5.692
+  },
   "version": 1
  },
  "tas-baseline": {
@@ -269,6 +311,12 @@
    "unit": "°C"
   },
   "ssp585_years": [],
+  "stats": {
+   "cells": 265272,
+   "median": 9.771,
+   "p5": -15.933,
+   "p95": 27.958
+  },
   "version": 1
  },
  "tas-change": {
@@ -326,6 +374,12 @@
    2098,
    2099
   ],
+  "stats": {
+   "cells": 265272,
+   "median": 5.192,
+   "p5": 3.198,
+   "p95": 8.572
+  },
   "version": 1
  },
  "tasmax-baseline": {
@@ -355,6 +409,12 @@
    "unit": "°C"
   },
   "ssp585_years": [],
+  "stats": {
+   "cells": 265272,
+   "median": 15.146,
+   "p5": -12.537,
+   "p95": 34.245
+  },
   "version": 1
  },
  "tasmax-change": {
@@ -413,6 +473,12 @@
    2098,
    2099
   ],
+  "stats": {
+   "cells": 265272,
+   "median": 5.361,
+   "p5": 3.283,
+   "p95": 8.558
+  },
   "version": 1
  },
  "tasmin-baseline": {
@@ -442,6 +508,12 @@
    "unit": "°C"
   },
   "ssp585_years": [],
+  "stats": {
+   "cells": 265272,
+   "median": 4.472,
+   "p5": -19.47,
+   "p95": 22.806
+  },
   "version": 1
  },
  "tasmin-change": {
@@ -499,6 +571,12 @@
    2098,
    2099
   ],
+  "stats": {
+   "cells": 265272,
+   "median": 5.158,
+   "p5": 3.076,
+   "p95": 9.026
+  },
   "version": 1
  }
 }

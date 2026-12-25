@@ -275,7 +275,7 @@ def overview_defs(var: str, spec: dict, records: dict, cogs: list[dict]) -> list
         classes = classes_for(ov["edges"], ov["colors"], ov["unit"])
         out.append({"kind": kind, "name": name, "title": title, "what": what, "spec": ov,
                     "classes": classes, "years": years,
-                    "file": rec["files"][f"overview-{kind}.tif"]})
+                    "file": rec["files"][f"overview-{kind}.tif"], "stats": rec.get("stats")})
     return out
 
 
@@ -420,6 +420,13 @@ class Part:
         have = {(r["f"]["year"], r["f"]["month"]) for r in self.rows}
         return [f"{y}-{m:02d}" for y in range(self.years[0], self.years[-1] + 1)
                 for m in range(1, 13) if (y, m) not in have]
+
+
+def vintage(parts: list[Part]) -> str:
+    """The month range of the S3 LastModified dates of a collection's COGs."""
+    dates = sorted(r["last_modified"][:7] for p in parts for r in p.rows)
+    fmt_m = lambda ym: dt.date(int(ym[:4]), int(ym[5:7]), 1).strftime("%B %Y")  # noqa: E731
+    return fmt_m(dates[0]) if dates[0] == dates[-1] else f"{fmt_m(dates[0])} to {fmt_m(dates[-1])}"
 
 
 def noleap_doy(d: dt.date) -> int:
@@ -864,7 +871,8 @@ def build(from_published: bool = False) -> dict:
         upd = stamp_for(stamp, c, fingerprint, updated)
         coll = var_collection(var, spec, vparts, defs, items, upd)
         import docs
-        (cdir / "README.md").write_text(docs.collection_readme(var, spec, vparts, defs, coll))
+        (cdir / "README.md").write_text(docs.collection_readme(var, spec, vparts, defs, coll,
+                                                               vintage(vparts)))
         (cdir / "AGENTS.md").write_text(docs.collection_agents(var, spec, vparts, defs, coll))
         write_json(cdir / "collection.json", coll)
         summary["collections"][c] = {"items": len(items),

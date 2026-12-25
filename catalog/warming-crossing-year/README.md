@@ -2,7 +2,7 @@
 
 [Open in the data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nex-gddp-cmip6/warming-crossing-year/collection.json) · [Source repository](https://github.com/portolan-mirrors/nex-gddp-cmip6) · [Report a problem](https://github.com/portolan-mirrors/nex-gddp-cmip6/issues) · [Hosting page](https://source.coop/portolan-mirrors/nex-gddp-cmip6)
 
-NASA's `crossing/` product in the NEX-GDDP-CMIP6 COG bucket: one float64 COG per scenario. The AWS registry describes it as "a single data product for each ssp, that indicates the number of years until the average daily temperature is expected to pass the 2 degree limit from the Paris Agreement, at each position on earth". The values are calendar years (measured: 2005 to 2101), not a count of years. NASA documents neither the reference period nor the meaning of 2101, which most likely marks cells that do not cross by 2100.
+NASA's `crossing/` product in the NEX-GDDP-CMIP6 COG bucket: one float64 COG per scenario. The AWS registry describes it as "a single data product for each ssp, that indicates the number of years until the average daily temperature is expected to pass the 2 degree limit from the Paris Agreement, at each position on earth". The values are calendar years (measured: 2005 to 2101), not a count of years. NASA documents neither the reference period nor the meaning of 2101, which most likely marks cells that do not cross by 2100. Agents: read [AGENTS.md](AGENTS.md). Related: [`tas`](../tas/README.md), the daily mean temperature the product is about.
 
 | Item | Scenario | COG |
 |---|---|---|

@@ -10,8 +10,9 @@
    ``$GITHUB_OUTPUT``.
 4. Otherwise list both buckets in full, rebuild the overviews whose sources
    changed (and their thumbnails), and rebuild the tree. Write
-   ``changed=true`` when a tracked file changed (or with ``--force``), and
-   ``changed=state`` when only the probe state moved. Publishing is the caller's step (tools/publish.py, then
+   ``changed=state`` only when the listings equal the downloaded state and
+   the rebuilt tracked tree equals the checkout (only the probe state
+   moved); otherwise, or with ``--force``, ``changed=true``. Publishing is the caller's step (tools/publish.py, then
    tools/publish_state.py), so a failed gate publishes nothing.
 
     python tools/sync.py [--local-state] [--full] [--force]

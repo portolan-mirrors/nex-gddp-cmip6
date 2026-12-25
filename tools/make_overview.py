@@ -105,8 +105,20 @@ def file_fields(path: Path) -> dict:
 
 
 def core(rec: dict | None) -> dict | None:
-    """A record without the fields of the files it wrote."""
-    return None if rec is None else {k: v for k, v in rec.items() if k != "files"}
+    """A record without what the build measured (the files it wrote, the
+    value summary the docs quote)."""
+    return None if rec is None else {k: v for k, v in rec.items() if k not in ("files", "stats")}
+
+
+def stats(val) -> dict:
+    """Summary of a float overview over its valid (land) cells, unweighted by
+    area, for the generated docs."""
+    v = np.asarray(val.compressed() if np.ma.isMaskedArray(val) else val[~np.isnan(val)],
+                   dtype="float64")
+    v = v[np.isfinite(v)]
+    q = np.percentile(v, [5, 50, 95])
+    return {"cells": int(v.size), "p5": round(float(q[0]), 3), "median": round(float(q[1]), 3),
+            "p95": round(float(q[2]), 3)}
 
 
 def build(var: str, spec: dict, cogs: list[dict], force: bool, records: dict) -> list[str]:
@@ -145,7 +157,8 @@ def build(var: str, spec: dict, cogs: list[dict], force: bool, records: dict) ->
             val = val * ov["scale"]
         write_cog(val.filled(np.nan), profile, OUT / f"{name}.tif", "float32", float("nan"))
         write_cog(classify(val, ov["edges"]), profile, target, "uint8", 0)
-        records[name] = {**record, "files": {target.name: file_fields(target)}}
+        records[name] = {**record, "files": {target.name: file_fields(target)},
+                         "stats": stats(np.ma.masked_invalid(val.filled(np.nan)))}
         done.append(name)
         print(f"built {target.relative_to(CATALOG)}", flush=True)
     return done

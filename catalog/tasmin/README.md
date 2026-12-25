@@ -2,37 +2,23 @@
 
 [Open in the data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nex-gddp-cmip6/tasmin/collection.json) · [Source repository](https://github.com/portolan-mirrors/nex-gddp-cmip6) · [Report a problem](https://github.com/portolan-mirrors/nex-gddp-cmip6/issues) · [Hosting page](https://source.coop/portolan-mirrors/nex-gddp-cmip6)
 
-CF standard name `air_temperature`, cell methods `area: mean time: minimum`, unit `K` (subtract 273.15 for degrees C), as the NetCDF variable attributes give them. This collection indexes 173,009 daily and 8,424 monthly tasmin COGs in `s3://nex-gddp-cmip6-cog`, linked in place.
+The daily minimum of near-surface (usually 2 m) air temperature, in K. CF standard name `air_temperature`, cell methods `area: mean time: minimum`, unit `K` (subtract 273.15 for degrees C), from the NetCDF variable attributes.
 
-## Coverage: two models, not the full ensemble
+NASA wrote these 173,009 daily and 8,424 monthly tasmin COGs to `s3://nex-gddp-cmip6-cog` in October 2022 (S3 dates); this collection links them in place. Daily COGs exist for two CMIP6 models only (the [catalog README](../README.md) explains the coverage). Agents: read [AGENTS.md](AGENTS.md). Related: [`tas`](../tas/README.md), [`tasmax`](../tasmax/README.md), [`warming-crossing-year`](../warming-crossing-year/README.md).
 
-NASA cut daily COGs for two CMIP6 models only, GFDL-CM4 and GISS-E2-1-G. The other models and the SSP1-2.6 and SSP3-7.0 runs of the archive are NetCDF only, in `s3://nex-gddp-cmip6`, and this collection does not index them. See the [catalog README](../README.md) for the full archive.
+## Partitions
 
-## Items
+One item per row and scenario, id `tasmin-daily-<model>-<scenario>` or `tasmin-monthly-ensemble-<statistic>-<scenario>`; its `data` asset `cogs.parquet` lists the COGs.
 
-Each item is one partition. Its `data` asset is a stac-geoparquet file with one row per COG; daily items also carry the yearly NetCDF files the COGs were cut from.
+| Partition | historical | SSP2-4.5 | SSP5-8.5 |
+|---|---:|---:|---:|
+| daily, GFDL-CM4 | 23,725 | 31,390 | 31,390 |
+| daily, GISS-E2-1-G | 23,724 (1 absent) | 31,390 | 31,390 |
+| monthly, ensemble median | 780 | 1,020 | 1,008 (12 absent) |
+| monthly, ensemble 10th percentile | 780 | 1,020 | 1,008 (12 absent) |
+| monthly, ensemble 90th percentile | 780 | 1,020 | 1,008 (12 absent) |
 
-| Item | Frequency | Model or statistic | Scenario | Years | COGs | Missing |
-|---|---|---|---|---|---:|---:|
-| `tasmin-daily-gfdl-cm4-historical` | daily | GFDL-CM4 | historical | 1950-2014 | 23,725 | 0 |
-| `tasmin-daily-gfdl-cm4-ssp245` | daily | GFDL-CM4 | ssp245 | 2015-2100 | 31,390 | 0 |
-| `tasmin-daily-gfdl-cm4-ssp585` | daily | GFDL-CM4 | ssp585 | 2015-2100 | 31,390 | 0 |
-| `tasmin-daily-giss-e2-1-g-historical` | daily | GISS-E2-1-G | historical | 1950-2014 | 23,724 | 1 |
-| `tasmin-daily-giss-e2-1-g-ssp245` | daily | GISS-E2-1-G | ssp245 | 2015-2100 | 31,390 | 0 |
-| `tasmin-daily-giss-e2-1-g-ssp585` | daily | GISS-E2-1-G | ssp585 | 2015-2100 | 31,390 | 0 |
-| `tasmin-monthly-ensemble-median-historical` | monthly | ensemble median | historical | 1950-2014 | 780 | 0 |
-| `tasmin-monthly-ensemble-median-ssp245` | monthly | ensemble median | ssp245 | 2015-2099 | 1,020 | 0 |
-| `tasmin-monthly-ensemble-median-ssp585` | monthly | ensemble median | ssp585 | 2015-2099 | 1,008 | 12 |
-| `tasmin-monthly-ensemble-p10-historical` | monthly | ensemble 10th percentile | historical | 1950-2014 | 780 | 0 |
-| `tasmin-monthly-ensemble-p10-ssp245` | monthly | ensemble 10th percentile | ssp245 | 2015-2099 | 1,020 | 0 |
-| `tasmin-monthly-ensemble-p10-ssp585` | monthly | ensemble 10th percentile | ssp585 | 2015-2099 | 1,008 | 12 |
-| `tasmin-monthly-ensemble-p90-historical` | monthly | ensemble 90th percentile | historical | 1950-2014 | 780 | 0 |
-| `tasmin-monthly-ensemble-p90-ssp245` | monthly | ensemble 90th percentile | ssp245 | 2015-2099 | 1,020 | 0 |
-| `tasmin-monthly-ensemble-p90-ssp585` | monthly | ensemble 90th percentile | ssp585 | 2015-2099 | 1,008 | 12 |
-
-## Gaps in NASA's bucket
-
-- `tasmin-daily-giss-e2-1-g-historical`: 1 days absent from NASA's bucket: 1977-09-09.
+- `tasmin-daily-giss-e2-1-g-historical`: 1 day absent from NASA's bucket: 1977-09-09.
 - `tasmin-monthly-ensemble-median-ssp585`: 12 months absent from NASA's bucket: 2093-01, 2093-02, 2093-03, 2093-04, 2093-05, 2093-06, 2093-07, 2093-08, 2093-09, 2093-10 ....
 - `tasmin-monthly-ensemble-p10-ssp585`: 12 months absent from NASA's bucket: 2093-01, 2093-02, 2093-03, 2093-04, 2093-05, 2093-06, 2093-07, 2093-08, 2093-09, 2093-10 ....
 - `tasmin-monthly-ensemble-p90-ssp585`: 12 months absent from NASA's bucket: 2093-01, 2093-02, 2093-03, 2093-04, 2093-05, 2093-06, 2093-07, 2093-08, 2093-09, 2093-10 ....
@@ -41,7 +27,7 @@ Each item is one partition. Its `data` asset is a stac-geoparquet file with one 
 
 ### Daily Minimum Near-Surface Air Temperature, 1985-2014 mean (°C)
 
-The 1985-2014 mean of NASA's monthly ensemble-median tasmin COGs (historical experiment, 360 months). Asset `overview-baseline`, style `styles/baseline.json`.
+The 1985-2014 mean of NASA's monthly ensemble-median tasmin COGs (historical experiment, 360 months). Over its 265,272 land cells (not area-weighted) the median is 4.472 °C, and 90% of cells lie between -19.47 and 22.806 °C. Asset `overview-baseline`, style `styles/baseline.json`.
 
 | Class | Range | Colour |
 |---:|---|---|
@@ -58,7 +44,7 @@ The 1985-2014 mean of NASA's monthly ensemble-median tasmin COGs (historical exp
 
 ### Change in daily minimum near-surface air temperature, 2070-2099 SSP5-8.5 minus 1985-2014 (K)
 
-The 2070-2099 SSP5-8.5 mean of NASA's monthly ensemble-median tasmin COGs minus their 1985-2014 historical mean, in K; NASA publishes no tasmin SSP5-8.5 months for 2093, so that year is left out of the mean. Asset `overview-change`, style `styles/change.json`.
+The 2070-2099 SSP5-8.5 mean of NASA's monthly ensemble-median tasmin COGs minus their 1985-2014 historical mean, in K; NASA publishes no tasmin SSP5-8.5 months for 2093, so that year is left out of the mean. Over its 265,272 land cells (not area-weighted) the median is 5.158 K, and 90% of cells lie between 3.076 and 9.026 K. Asset `overview-change`, style `styles/change.json`.
 
 | Class | Range | Colour |
 |---:|---|---|
@@ -74,7 +60,7 @@ The 2070-2099 SSP5-8.5 mean of NASA's monthly ensemble-median tasmin COGs minus 
 
 ## Query
 
-The GFDL-CM4 SSP2-4.5 (2015-2100) COGs for 2050 (365 rows):
+The GFDL-CM4 SSP2-4.5 (2015-2100) tasmin COGs for 2050 (365 rows):
 
 ```sql
 SELECT id, datetime, assets.data.href AS cog
@@ -83,7 +69,7 @@ WHERE "nexgddp:year" = 2050
 ORDER BY datetime;
 ```
 
-Read one day's values with rasterio (the COG is float32, NaN outside land):
+Read one day of tasmin with rasterio:
 
 ```python
 import numpy as np
@@ -96,4 +82,4 @@ with rasterio.open(url) as ds:
 
 ## License and citation
 
-License: CC0-1.0 (NASA's blanket CC0 statement of September 2022; see the [catalog README](../README.md#licence)). See the [catalog README](../README.md#citation) for the citations and the acknowledgement NASA asks for.
+License: CC0-1.0 (NASA, September 2022). Citations and acknowledgement: [catalog README](../README.md#citation).

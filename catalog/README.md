@@ -25,7 +25,7 @@ Tracking issue: [portolan-data#109](https://github.com/portolan-sdi/portolan-dat
 
 ## The full NetCDF archive is not indexed
 
-`s3://nex-gddp-cmip6` holds about 35 models and five experiments as yearly NetCDF files. This catalog links only the NetCDF files of the two COG models: 13,608 files (v1.0: 5,814, v1.1: 1,636, v1.2: 344, v2.0: 5,814), as `source` and revision assets on the daily items. The rest of the archive is out of scope here; a kerchunk or virtual-Zarr reference over it is possible (each file is HDF5 with one gzip chunk per day) and is tracked as a follow-up.
+`s3://nex-gddp-cmip6` holds about 35 models and five experiments as yearly NetCDF files. This catalog links only the NetCDF files of the two COG models: 13,608 files (v1.0: 5,814, v1.1: 1,636, v1.2: 344, v2.0: 5,814), as `source` and revision assets on the daily items. The rest of the archive is out of scope here. A kerchunk or virtual-Zarr reference over it would be possible (each file is HDF5 with one gzip chunk per day) but is not built.
 
 ## Layout
 

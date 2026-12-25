@@ -31,14 +31,34 @@ def legend(d: dict) -> str:
 
 
 def part_table(parts) -> str:
-    rows = ["| Item | Frequency | Model or statistic | Scenario | Years | COGs | Missing |",
-            "|---|---|---|---|---|---:|---:|"]
+    """COG counts by model or statistic and scenario, with absent dates."""
+    rows = ["| Partition | historical | SSP2-4.5 | SSP5-8.5 |", "|---|---:|---:|---:|"]
+    groups = []
     for p in parts:
-        y = p.years
-        rows.append(f"| `{p.id}` | {'daily' if p.kind == 'daily' else 'monthly'} | "
-                    f"{p.group if p.kind == 'daily' else STATS[p.group]} | {p.scenario} | "
-                    f"{y[0]}-{y[-1]} | {fmt(len(p.rows))} | {len(p.gaps())} |")
+        if p.group not in groups:
+            groups.append(p.group)
+    for g in groups:
+        cells = []
+        for scen in ("historical", "ssp245", "ssp585"):
+            p = next((p for p in parts if p.group == g and p.scenario == scen), None)
+            if p is None:
+                cells.append("-")
+                continue
+            gaps = len(p.gaps())
+            cells.append(f"{fmt(len(p.rows))}{f' ({gaps} absent)' if gaps else ''}")
+        kind = next(p.kind for p in parts if p.group == g)
+        label = f"daily, {g}" if kind == "daily" else f"monthly, {STATS[g]}"
+        rows.append(f"| {label} | " + " | ".join(cells) + " |")
     return "\n".join(rows)
+
+
+def stat_line(d: dict, unit: str) -> str:
+    st = d.get("stats")
+    if not st:
+        return ""
+    return (f" Over its {fmt(st['cells'])} land cells (not area-weighted) the median is "
+            f"{st['median']:g} {unit}, and 90% of cells lie between {st['p5']:g} and "
+            f"{st['p95']:g} {unit}.")
 
 
 def gap_lines(var, parts) -> list[str]:
@@ -46,7 +66,7 @@ def gap_lines(var, parts) -> list[str]:
     for p in parts:
         gaps = p.gaps()
         if gaps:
-            unit = "days" if p.kind == "daily" else "months"
+            unit = ("day" if p.kind == "daily" else "month") + ("s" if len(gaps) != 1 else "")
             out.append(f"- `{p.id}`: {len(gaps)} {unit} absent from NASA's bucket: "
                        f"{', '.join(gaps[:10])}{' ...' if len(gaps) > 10 else ''}.")
     if not out:
@@ -62,46 +82,49 @@ def example_part(var, parts):
     return next(p for p in parts if p.kind == "daily")
 
 
-def collection_readme(var, spec, parts, defs, coll) -> str:
+def related(spec) -> str:
+    return ", ".join(f"[`{r.lower()}`](../{r.lower()}/README.md)" for r in spec.get("related", []))
+
+
+def collection_readme(var, spec, parts, defs, coll, vintage) -> str:
     c = coll["id"]
     ex = example_part(var, parts)
     n_daily = sum(len(p.rows) for p in parts if p.kind == "daily")
     n_month = sum(len(p.rows) for p in parts if p.kind == "monthly")
     note = f" ({spec['unit_note']})" if spec.get("unit_note") else ""
-    mnote = (f"\n\nThe monthly COGs are not in the daily unit: {spec['monthly_unit_note']}."
+    mnote = (f" Monthly COGs differ ({spec['monthly_unit_note']})."
              if spec.get("monthly_unit_note") else "")
     lines = [
         f"# {spec['long_name']} (`{var}`)", "", nav(f"{c}/collection.json"), "",
-        f"CF standard name `{spec['standard_name']}`, cell methods `{spec['cell_methods']}`, "
-        f"unit `{spec['unit']}`{note}, as the NetCDF variable attributes give them. "
-        f"This collection indexes {fmt(n_daily)} daily and {fmt(n_month)} monthly {var} COGs "
-        f"in `s3://{COG_BUCKET}`, linked in place.{mnote}", "",
-        "## Coverage: two models, not the full ensemble", "",
-        f"NASA cut daily COGs for two CMIP6 models only, GFDL-CM4 and GISS-E2-1-G. The other "
-        f"models and the SSP1-2.6 and SSP3-7.0 runs of the archive are NetCDF only, in "
-        f"`s3://{NC_BUCKET}`, and this collection does not index them. See the "
-        "[catalog README](../README.md) for the full archive.", "",
-        "## Items", "",
-        "Each item is one partition. Its `data` asset is a stac-geoparquet file with one row "
-        "per COG; daily items also carry the yearly NetCDF files the COGs were cut from.", "",
+        f"{spec['about']} CF standard name `{spec['standard_name']}`, cell methods "
+        f"`{spec['cell_methods']}`, unit `{spec['unit']}`{note}, from the NetCDF variable "
+        f"attributes.{mnote}", "",
+        f"NASA wrote these {fmt(n_daily)} daily and {fmt(n_month)} monthly "
+        f"{var} COGs to `s3://{COG_BUCKET}` in {vintage} (S3 dates); this collection links "
+        "them in place. Daily COGs exist for two CMIP6 models only (the [catalog README](../README.md) "
+        f"explains the coverage). Agents: read [AGENTS.md](AGENTS.md). Related: {related(spec)}.", "",
+        "## Partitions", "",
+        f"One item per row and scenario, id `{c}-daily-<model>-<scenario>` or "
+        f"`{c}-monthly-ensemble-<statistic>-<scenario>`; its `data` asset `cogs.parquet` "
+        "lists the COGs.", "",
         part_table(parts), "",
-        "## Gaps in NASA's bucket", "",
-        *gap_lines(var, parts), "",
-        "## Overviews", "",
     ]
+    lines += [*gap_lines(var, parts), ""]
+    lines += ["## Overviews", ""]
     for d in defs:
-        lines += [f"### {d['title']}", "", f"{d['what']}. Asset `overview-{d['kind']}`, style "
-                  f"`styles/{d['kind']}.json`.", "", legend(d), ""]
+        lines += [f"### {d['title']}", "", f"{d['what']}.{stat_line(d, d['spec']['unit'])} "
+                  f"Asset `overview-{d['kind']}`, style `styles/{d['kind']}.json`.", "",
+                  legend(d), ""]
     lines += [
         "## Query", "",
-        f"The {ex.group} {SCENARIOS[ex.scenario]} COGs for 2050 (365 rows):", "",
+        f"The {ex.group} {SCENARIOS[ex.scenario]} {var} COGs for 2050 (365 rows):", "",
         "```sql",
         "SELECT id, datetime, assets.data.href AS cog",
         f"FROM read_parquet('{PUBLIC_BASE}/{c}/{ex.id}/cogs.parquet')",
         "WHERE \"nexgddp:year\" = 2050",
         "ORDER BY datetime;",
         "```", "",
-        "Read one day's values with rasterio (the COG is float32, NaN outside land):", "",
+        f"Read one day of {var} with rasterio:", "",
         "```python",
         "import numpy as np",
         "import rasterio",
@@ -111,55 +134,47 @@ def collection_readme(var, spec, parts, defs, coll) -> str:
         "    print(ds.shape, ds.crs, float(np.nanmean(band)))",
         "```", "",
         "## License and citation", "",
-        "License: CC0-1.0 (NASA's blanket CC0 statement of September 2022; see the "
-        "[catalog README](../README.md#licence)). See the [catalog README](../README.md#citation) "
-        "for the citations and the acknowledgement NASA asks for.", "",
+        "License: CC0-1.0 (NASA, September 2022). Citations and acknowledgement: "
+        "[catalog README](../README.md#citation).", "",
     ]
     return "\n".join(lines)
+
+
+CONVERT = {"pr": ("band * 86400", "mm/day"), "tas": ("band - 273.15", "degC"),
+           "tasmax": ("band - 273.15", "degC"), "tasmin": ("band - 273.15", "degC"),
+           "huss": ("band * 1000", "g/kg")}
 
 
 def collection_agents(var, spec, parts, defs, coll) -> str:
     c = coll["id"]
     ex = example_part(var, parts)
-    unit_m = spec["monthly_unit"]
+    expr, unit = CONVERT.get(var, ("band", spec["unit"]))
+    gapped = [p for p in parts if p.gaps()]
     lines = [
         f"# Agent guide: `{c}`", "",
-        f"`{var}`: {spec['long_name']}, unit `{spec['unit']}` in the daily COGs and NetCDF, "
-        f"`{unit_m}` in the monthly ensemble COGs. NaN is no data (ocean, and south of 60 S).", "",
-        "## Find a COG", "",
-        "Never crawl. Read the partition's `cogs.parquet` (stac-geoparquet). The partition ids "
-        f"follow `{c}-daily-<model>-<scenario>` and `{c}-monthly-ensemble-<statistic>-<scenario>`, "
-        "with the model in lower case:", "",
+        f"`{var}` ({spec['long_name']}): `{spec['unit']}` daily, `{spec['monthly_unit']}` in "
+        "the monthly ensemble COGs. Layout, columns, grid and shared traps: "
+        "[../AGENTS.md](../AGENTS.md).", "",
+        f"## {var} traps", "",
+        *[f"- {n}" for n in spec.get("notes", [])],
     ]
-    for p in parts:
-        lines.append(f"- `{PUBLIC_BASE}/{c}/{p.id}/cogs.parquet` ({fmt(len(p.rows))} rows)")
+    if gapped:
+        lines.append("- Absent dates in " + ", ".join(f"`{p.id}` ({len(p.gaps())})" for p in gapped)
+                     + "; each item lists them in `nexgddp:missing`.")
+    else:
+        lines.append(f"- No {var} partition has an absent date.")
     lines += [
-        "", "Columns: `id`, `datetime`, `start_datetime`, `end_datetime`, `nexgddp:variable`, "
-        "`nexgddp:scenario`, `nexgddp:frequency`, `nexgddp:year`, daily rows also "
-        "`nexgddp:model`, `nexgddp:member` and `nexgddp:grid_label`, monthly rows "
-        "`nexgddp:statistic`; `assets.data.href` (COG URL), `assets.data`'s `file:size` and "
-        "`file:checksum`, and on daily rows `assets.source.href` (the v1.0 yearly NetCDF).", "",
-        "```sql",
-        "SELECT count(*) AS cogs, min(datetime) AS first, max(datetime) AS last",
-        f"FROM read_parquet('{PUBLIC_BASE}/{c}/{ex.id}/cogs.parquet')",
-        "WHERE \"nexgddp:year\" = 2050;",
+        "", f"## Recipe: one {ex.group} day in {unit}", "",
+        "```python",
+        "import numpy as np",
+        "import rasterio",
+        f"with rasterio.open(\"{COG_HTTPS}/{ex.rows[0]['key']}\") as ds:",
+        "    band = ds.read(1)",
+        f"values = {expr}",
+        "print(float(np.nanmin(values)), float(np.nanmax(values)))",
         "```", "",
-        "## Traps", "",
-        "- The calendar has 365 days: there is never a 29 February.",
-        "- Only GFDL-CM4 and GISS-E2-1-G have daily COGs. Do not report results as a CMIP6 "
-        "ensemble.",
-        "- The monthly `ensemble-*` COGs are not statistics of these two models: measured for "
-        "July 2000, the median differs from the two-model mean. NASA does not say which "
-        "ensemble they summarise, and their SSP series stop in 2099.",
-        "- Daily COGs were cut from NetCDF v1.0. NASA has since published v1.1, v1.2 and v2.0 "
-        "revisions of some files (`netcdf-<year>-v<version>` assets on the partition items); "
-        "values can differ.",
-        "- Each NetCDF holds one year; the COG for a day is the band at that day's index on "
-        "the file's 365-day time axis. NetCDF longitudes run 0 to 360 and latitudes south to north (calendar `365_day`); the COGs run -180 to 180, north up.",
+        f"Related collections: {', '.join('`' + r.lower() + '`' for r in spec.get('related', []))}.", "",
     ]
-    if spec.get("monthly_unit_note"):
-        lines.append(f"- {spec['monthly_unit_note'][0].upper()}{spec['monthly_unit_note'][1:]}.")
-    lines.append("")
     return "\n".join(lines)
 
 
@@ -177,7 +192,8 @@ def crossing_readme(coll, cx) -> str:
         "the 2 degree limit from the Paris Agreement, at each position on earth\". The values "
         "are calendar years (measured: 2005 to 2101), not a count of years. NASA documents "
         "neither the reference period nor the meaning of 2101, which most likely marks cells "
-        "that do not cross by 2100.", "",
+        "that do not cross by 2100. Agents: read [AGENTS.md](AGENTS.md). Related: "
+        "[`tas`](../tas/README.md), the daily mean temperature the product is about.", "",
         *rows, "",
         "## Overviews", "",
         "Each COG classed by decade, as a uint8 COG on the same 0.25 degree grid "
@@ -241,9 +257,9 @@ def root_readme(spec_all, summary, parts, ncs) -> str:
         f"`s3://{NC_BUCKET}` holds about 35 models and five experiments as yearly NetCDF files. "
         "This catalog links only the NetCDF files of the two COG models: "
         f"{fmt(len(ncs))} files ({vtxt}), as `source` and revision assets on the daily items. "
-        "The rest of the archive is out of scope here; a kerchunk or virtual-Zarr reference "
-        "over it is possible (each file is HDF5 with one gzip chunk per day) and is tracked "
-        "as a follow-up.", "",
+        "The rest of the archive is out of scope here. A kerchunk or virtual-Zarr reference "
+        "over it would be possible (each file is HDF5 with one gzip chunk per day) but is not "
+        "built.", "",
         "## Layout", "",
         "Each variable collection has one partition item per model and scenario (daily) and "
         "per ensemble statistic and scenario (monthly). A partition item's `data` asset, "
@@ -287,12 +303,18 @@ def root_agents(spec_all, summary) -> str:
         f"{fmt(summary['cogs'])} COGs, all in `{COG_HTTPS}`, linked in place. Item JSON exists "
         "only for partitions. To find COGs, read a partition's `cogs.parquet` (stac-geoparquet) "
         "with DuckDB or rustac, never crawl.", "",
-        "Partition index URL pattern:", "",
+        "## Partition indexes", "",
         f"- daily: `{PUBLIC_BASE}/<var>/<var>-daily-<model lower case>-<scenario>/cogs.parquet`, "
         "model `gfdl-cm4` or `giss-e2-1-g`, scenario `historical`, `ssp245` or `ssp585`;",
         f"- monthly: `{PUBLIC_BASE}/<var>/<var>-monthly-ensemble-<median|p10|p90>-<scenario>/cogs.parquet`.", "",
         "`<var>` is the collection id: " + ", ".join(f"`{v.lower()}`" for v in spec_all) + ". "
         "The CMIP6 name `sfcWind` is collection `sfcwind`.", "",
+        "Columns: `id`, `datetime`, `start_datetime`, `end_datetime`, `nexgddp:variable`, "
+        "`nexgddp:scenario`, `nexgddp:frequency`, `nexgddp:year`; daily rows also "
+        "`nexgddp:model`, `nexgddp:member` and `nexgddp:grid_label`, monthly rows "
+        "`nexgddp:statistic`; `assets.data.href` (COG URL) with `file:size` and "
+        "`file:checksum`; daily rows `assets.source.href` (the v1.0 yearly NetCDF) and its "
+        "band number in `assets.source.description`.", "",
         "```sql",
         "SELECT id, assets.data.href AS cog, assets.source.href AS netcdf",
         f"FROM read_parquet('{PUBLIC_BASE}/tasmax/tasmax-daily-gfdl-cm4-ssp245/cogs.parquet')",
@@ -300,9 +322,39 @@ def root_agents(spec_all, summary) -> str:
         "ORDER BY datetime",
         "LIMIT 3;",
         "```", "",
-        "Units: temperatures in K, `pr` in kg m-2 s-1 daily and mm per month in the monthly "
-        "COGs, `huss` in kg/kg, `hurs` in percent, radiation in W m-2, wind in m s-1.", "",
-        "Two models only. The monthly ensemble statistics do not come from just those two. "
-        "Each collection's AGENTS.md lists its traps and gaps.", "",
+        "Compare variables by joining two partitions on `datetime` (same model and scenario):", "",
+        "```sql",
+        "SELECT x.datetime, x.assets.data.href AS tasmax, n.assets.data.href AS tasmin",
+        f"FROM read_parquet('{PUBLIC_BASE}/tasmax/tasmax-daily-gfdl-cm4-ssp245/cogs.parquet') x",
+        f"JOIN read_parquet('{PUBLIC_BASE}/tasmin/tasmin-daily-gfdl-cm4-ssp245/cogs.parquet') n",
+        "  USING (datetime)",
+        "WHERE x.\"nexgddp:year\" = 2050",
+        "ORDER BY x.datetime",
+        "LIMIT 3;",
+        "```", "",
+        "## Grid and files", "",
+        "- COGs: EPSG:4326, 0.25 degree, 1440 x 600 cells, -180 to 180 and -60 to 90, north up, "
+        "float32 with NaN outside land. Cells are not equal-area: weight by cos(latitude) for "
+        "regional means.",
+        "- NetCDF: one year per file, longitudes 0 to 360, latitudes south to north, calendar "
+        "`365_day` (no 29 February; band numbers count that calendar).",
+        "",
+        "## Traps", "",
+        "- Only GFDL-CM4 and GISS-E2-1-G have daily COGs. Do not report results as a CMIP6 "
+        "ensemble.",
+        "- The monthly `ensemble-*` COGs are not statistics of these two models: measured for "
+        "July 2000, the median differs from the two-model mean. NASA does not say which "
+        "ensemble they summarise; their SSP series stop in 2099.",
+        "- Daily COGs were cut from NetCDF v1.0. NASA has since published v1.1, v1.2 and v2.0 "
+        "revisions of some files (`netcdf-<year>-v<version>` assets on the partition items); "
+        "values can differ.",
+        "- `overview-*` assets are classed pictures (uint8, 0 is no data): read values from "
+        "the COGs, never from an overview.",
+        "- Units: temperatures in K, `pr` in kg m-2 s-1 daily and mm per month monthly, `huss` "
+        "in kg/kg, `hurs` in percent, radiation in W m-2, wind in m s-1.",
+        "",
+        "Provenance: CMIP6 model runs, bias-corrected and spatially disaggregated by NASA NEX "
+        "(Thrasher et al. 2022), written as NetCDF v1.0 and cut into COGs by NASA (S3 dates of the COGs: "
+        "October 2022). Each collection's AGENTS.md adds its own traps.", "",
     ]
     return "\n".join(lines)

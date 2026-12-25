@@ -21,7 +21,15 @@
      "colors": "BrBG"
     }
    },
-   "monthly_unit": "%"
+   "monthly_unit": "%",
+   "about": "Relative humidity near the surface: the water vapour in the air as a percentage of what the air could hold at saturation at its temperature. It is a daily mean.",
+   "related": [
+    "huss",
+    "tas"
+   ],
+   "notes": [
+    "`hurs` and `huss` are separate files: do not assume one can be recomputed exactly from the other and `tas`."
+   ]
   },
   "huss": {
    "long_name": "Near-Surface Specific Humidity",
@@ -47,7 +55,15 @@
      "colors": "BrBG"
     }
    },
-   "monthly_unit": "1"
+   "monthly_unit": "1",
+   "about": "Specific humidity near the surface: the mass of water vapour per mass of moist air, a daily mean. The unit `1` means kg/kg; the overview shows g/kg (x 1000).",
+   "related": [
+    "hurs",
+    "tas"
+   ],
+   "notes": [
+    "Unit `1` is kg/kg; multiply by 1000 for g/kg."
+   ]
   },
   "pr": {
    "long_name": "Precipitation",
@@ -88,7 +104,15 @@
     }
    },
    "monthly_unit": "mm/month",
-   "monthly_unit_note": "measured: the monthly ensemble COGs hold monthly totals in mm (their magnitude matches the sum of daily pr x 86400 over the month), not the daily COGs' kg m-2 s-1"
+   "monthly_unit_note": "measured: they hold monthly totals in mm, matching the sum of daily pr x 86400 over the month",
+   "about": "Precipitation, rain and snow together, as a mass flux at the surface averaged over the day.",
+   "related": [
+    "tas",
+    "hurs"
+   ],
+   "notes": [
+    "Daily `pr` is kg m-2 s-1 (x 86400 = mm/day); the monthly ensemble COGs are mm per month (measured)."
+   ]
   },
   "rlds": {
    "long_name": "Surface Downwelling Longwave Radiation",
@@ -111,7 +135,15 @@
      "colors": "inferno"
     }
    },
-   "monthly_unit": "W m-2"
+   "monthly_unit": "W m-2",
+   "about": "Longwave (thermal infrared) radiation reaching the surface from the atmosphere and clouds, a daily mean in W m-2.",
+   "related": [
+    "rsds",
+    "tas"
+   ],
+   "notes": [
+    "Downwelling only: this is not net radiation."
+   ]
   },
   "rsds": {
    "long_name": "Surface Downwelling Shortwave Radiation",
@@ -134,7 +166,15 @@
      "colors": "inferno"
     }
    },
-   "monthly_unit": "W m-2"
+   "monthly_unit": "W m-2",
+   "about": "Shortwave (solar) radiation reaching the surface, direct and diffuse, a daily mean in W m-2 over the full 24 hours, night included.",
+   "related": [
+    "rlds",
+    "tas"
+   ],
+   "notes": [
+    "A 24-hour mean, so polar-night cells are near zero for months."
+   ]
   },
   "sfcWind": {
    "long_name": "Daily-Mean Near-Surface Wind Speed",
@@ -157,7 +197,14 @@
      "colors": "PuBu"
     }
    },
-   "monthly_unit": "m s-1"
+   "monthly_unit": "m s-1",
+   "about": "Wind speed near the surface (usually 10 m), the daily mean of the wind's magnitude, in m s-1. No direction is published.",
+   "related": [
+    "tas"
+   ],
+   "notes": [
+    "The CMIP6 name is `sfcWind`, the collection id `sfcwind`; file names and `nexgddp:variable` keep `sfcWind`."
+   ]
   },
   "tas": {
    "long_name": "Daily Near-Surface Air Temperature",
@@ -199,7 +246,16 @@
      "colors": "YlOrRd"
     }
    },
-   "monthly_unit": "K"
+   "monthly_unit": "K",
+   "about": "Air temperature near the surface (usually 2 m), the daily mean, in K.",
+   "related": [
+    "tasmax",
+    "tasmin",
+    "warming-crossing-year"
+   ],
+   "notes": [
+    "The monthly SSP5-8.5 series lacks 2096 (all three statistics)."
+   ]
   },
   "tasmax": {
    "long_name": "Daily Maximum Near-Surface Air Temperature",
@@ -241,7 +297,16 @@
      "colors": "YlOrRd"
     }
    },
-   "monthly_unit": "K"
+   "monthly_unit": "K",
+   "about": "The daily maximum of near-surface (usually 2 m) air temperature, in K.",
+   "related": [
+    "tas",
+    "tasmin",
+    "warming-crossing-year"
+   ],
+   "notes": [
+    "NASA publishes `tasmax`, `tasmin` and `tas` as separate variables; check `tasmin <= tas <= tasmax` before relying on it."
+   ]
   },
   "tasmin": {
    "long_name": "Daily Minimum Near-Surface Air Temperature",
@@ -283,7 +348,16 @@
      "colors": "YlOrRd"
     }
    },
-   "monthly_unit": "K"
+   "monthly_unit": "K",
+   "about": "The daily minimum of near-surface (usually 2 m) air temperature, in K.",
+   "related": [
+    "tas",
+    "tasmax",
+    "warming-crossing-year"
+   ],
+   "notes": [
+    "The monthly SSP5-8.5 series lacks 2093 (all three statistics)."
+   ]
   }
  }
 }
