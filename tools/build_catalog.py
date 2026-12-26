@@ -801,7 +801,7 @@ def crossing_classes() -> list[dict]:
             label = f"{e[i - 1]} to {e[i] - 1}"
         out.append({"value": i + 1, "name": f"class-{i + 1}", "title": label,
                     "color_hint": hexes[i].lstrip("#")})
-    out.append({"value": len(e) + 1, "name": "class-not-crossed", "title": "2101 (meaning unconfirmed)",
+    out.append({"value": len(e) + 1, "name": "class-2101", "title": "2101 (meaning unconfirmed)",
                 "color_hint": "D9D9D9"})
     return out
 

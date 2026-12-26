@@ -101,8 +101,9 @@ it would read 1.6 million COGs.
   differs from v1.1 and v2.0 for GFDL-CM4 pr 2015-01-01).
 - Monthly `ensemble-*` COGs: SSPs end in 2099; tas and tasmin SSP5-8.5 lack
   2096 and 2093; `pr` is mm per month; NASA calls them "aggregations across both
-  models", but they do not reproduce from the two models' daily COGs (the
-  check is in the root guide), so their inputs and method are unresolved.
+  models", but for July 2000 tas the median is neither the median of the two
+  models' monthly means nor of their pooled daily values (check in the root
+  guide); other methods are untested, so inputs and method are unresolved.
 - Some daily partitions lack a few days (listed per item in `nexgddp:missing`).
 - The crossing COGs hold calendar years 2005 to 2101, not a count of years;
   the meaning of 2101 is undocumented, so labels say "meaning unconfirmed".

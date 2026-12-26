@@ -40,14 +40,14 @@ LIMIT 3;
 
 - Daily COGs and index rows follow the 365-day calendar: no year has a 29 February, and `nexgddp:missing` does not list it.
 - Only GFDL-CM4 and GISS-E2-1-G have daily COGs. Do not report results as a CMIP6 ensemble.
-- Monthly `ensemble-*` COGs: the [AWS registry entry](https://registry.opendata.aws/nex-gddp-cmip6/) calls them "monthly aggregations across both models" (GFDL-CM4 and GISS-E2-1-G), but they do not reproduce from the daily COGs: for July 2000 `tas`, the median falls outside the range of the two models' monthly means in many land cells (check below). The inputs and the method are unresolved: treat them as NASA's product, not as a statistic of the daily COGs. Their SSP series stop in 2099.
+- Monthly `ensemble-*` COGs: the [AWS registry entry](https://registry.opendata.aws/nex-gddp-cmip6/) calls them "monthly aggregations across both models" (GFDL-CM4 and GISS-E2-1-G). Measured for July 2000 `tas` over one block (check below), the median is neither the median of the two models' monthly means nor the median of their 62 pooled daily values; other methods and months are untested. The inputs and method are undocumented: treat them as NASA's product, not as a statistic you can recompute from the daily COGs. Their SSP series stop in 2099.
 - Daily COGs were cut from NetCDF v1.0. NASA has since published v1.1, v1.2 and v2.0 revisions of some files (`netcdf-<year>-v<version>` assets on the partition items); values can differ.
 - `overview-*` assets are classed pictures (uint8, 0 is no data): read values from the COGs, never from an overview.
 - Units: temperatures in K, `pr` in kg m-2 s-1 daily and mm per month monthly, `huss` in kg/kg, `hurs` in percent, radiation in W m-2, wind in m s-1.
 
 ## Check: the monthly median against the two models
 
-Reads one 512 x 512 block (longitude -52 to 76, latitude -38 to 90) of the 62 July 2000 daily `tas` COGs and of the monthly median, and prints the land cells compared, the share where the median lies more than 0.01 K outside the two models' range, and the mean absolute difference from the two-model mean in K. On 2026-12-26 it printed `107138 0.416 0.51`.
+Reads one 512 x 512 block (longitude -52 to 76, latitude -38 to 90) of the 62 July 2000 daily `tas` COGs and of the monthly median. It prints the land cells compared and the mean absolute difference in K between NASA's median and (a) the median of the two models' monthly means, (b) the median of the 62 pooled daily values. On 2026-12-26 it printed `107138 0.51 0.53`.
 
 ```python
 import numpy as np
@@ -60,17 +60,18 @@ def read(key):
     with rasterio.open(f"{COG}/{key}") as ds:
         return ds.read(1, window=W).astype("float64")
 runs = {"GFDL-CM4": ("r1i1p1f1", "gr1"), "GISS-E2-1-G": ("r1i1p1f2", "gn")}
-means = []
+days = []
 for model, (member, grid) in runs.items():
     keys = [f"daily/{model}/historical/{member}/tas/tas_day_{model}_historical_{member}_{grid}_2000_07_{d:02d}.tif"
             for d in range(1, 32)]
     with ThreadPoolExecutor(8) as ex:
-        means.append(np.mean(list(ex.map(read, keys)), axis=0))
-lo, hi = np.minimum(*means), np.maximum(*means)
+        days.append(np.stack(list(ex.map(read, keys))))
+of_means = np.median([d.mean(axis=0) for d in days], axis=0)
+pooled = np.median(np.concatenate(days), axis=0)
 med = read("monthly/CMIP6_ensemble_median/tas/tas_month_ensemble-median_historical_200007.tif")
-ok = np.isfinite(med) & np.isfinite(lo)
-outside = ((med < lo - 0.01) | (med > hi + 0.01))[ok]
-print(int(ok.sum()), round(float(outside.mean()), 3), round(float(np.abs(med - (lo + hi) / 2)[ok].mean()), 2))
+ok = np.isfinite(med) & np.isfinite(of_means) & np.isfinite(pooled)
+print(int(ok.sum()), round(float(np.abs(med - of_means)[ok].mean()), 2),
+      round(float(np.abs(med - pooled)[ok].mean()), 2))
 ```
 
 Provenance: CMIP6 model runs, bias-corrected and spatially disaggregated by NASA NEX (Thrasher et al. 2022), written as NetCDF v1.0 and cut into COGs by NASA (S3 dates of the COGs: October 2022). Each collection's AGENTS.md adds its own traps.
