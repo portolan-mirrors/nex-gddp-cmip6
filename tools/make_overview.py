@@ -166,8 +166,8 @@ def build(var: str, spec: dict, cogs: list[dict], force: bool, records: dict) ->
 
 
 def build_crossing(rows: list[dict], force: bool, records: dict) -> bool:
-    """Class NASA's two crossing-year COGs by decade (2101, not crossed by
-    2100, is its own class) into ``warming-crossing-year/overview-<ssp>.tif``."""
+    """Class NASA's two crossing-year COGs by decade (2101, whose meaning is undocumented,
+    is its own class) into ``warming-crossing-year/overview-<ssp>.tif``."""
     rows = sorted(rows, key=lambda r: r["key"])
     if len(rows) != 2:
         raise SystemExit(f"want 2 crossing-year COGs, found {len(rows)}")

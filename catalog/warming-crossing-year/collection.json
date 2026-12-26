@@ -13,7 +13,7 @@
   ],
   "id": "warming-crossing-year",
   "title": "Year of crossing 2 degrees of warming (NEX-GDDP-CMIP6 COG)",
-  "description": "NASA's two crossing-year COGs from the NEX-GDDP-CMIP6 COG bucket, one for SSP2-4.5 and one for SSP5-8.5: per 0.25 degree cell, the year the ensemble's average daily temperature is expected to pass the Paris Agreement's 2 degree limit. The values are calendar years from 2005 to 2101. Linked in place. Read the [agent guide](AGENTS.md).",
+  "description": "NASA's two crossing-year COGs from the NEX-GDDP-CMIP6 COG bucket, one for SSP2-4.5 and one for SSP5-8.5: per 0.25 degree cell, when the average daily temperature is expected to pass the Paris Agreement's 2 degree limit (AWS registry). The values are calendar years from 2005 to 2101; the meaning of 2101 is unconfirmed. Linked in place. Read the [agent guide](AGENTS.md).",
   "keywords": [
     "climate",
     "climate projections",
@@ -279,8 +279,8 @@
       "title": "Item index (stac-geoparquet)",
       "table:row_count": 2,
       "description": "The collection's two items as stac-geoparquet rows.",
-      "file:size": 17355,
-      "file:checksum": "d50110b026a67a559eaa70a357345f20cd40e1"
+      "file:size": 17385,
+      "file:checksum": "d50110789b3a4239da0c4676ce58326a5115fd"
     },
     "overview-ssp245": {
       "href": "./overview-ssp245.tif",
@@ -378,7 +378,7 @@
         {
           "value": 10,
           "name": "class-not-crossed",
-          "title": "2101 (not crossed by 2100)",
+          "title": "2101 (meaning unconfirmed)",
           "color_hint": "D9D9D9"
         }
       ],
@@ -395,7 +395,7 @@
       "title": "Year of crossing 2 degrees, SSP2-4.5",
       "description": "MapLibre style: the `overview-ssp245` COG coloured by decade over Esri World Light Gray. Needs maplibre-cog-protocol.",
       "file:size": 2207,
-      "file:checksum": "d50110bf9fde62e3256cef39cf9f02f0db797c"
+      "file:checksum": "d501105cbf688adf65535939d399047b05c1d8"
     },
     "overview-ssp585": {
       "href": "./overview-ssp585.tif",
@@ -493,7 +493,7 @@
         {
           "value": 10,
           "name": "class-not-crossed",
-          "title": "2101 (not crossed by 2100)",
+          "title": "2101 (meaning unconfirmed)",
           "color_hint": "D9D9D9"
         }
       ],
@@ -509,7 +509,7 @@
       "title": "Year of crossing 2 degrees, SSP5-8.5",
       "description": "MapLibre style: the `overview-ssp585` COG coloured by decade over Esri World Light Gray. Needs maplibre-cog-protocol.",
       "file:size": 2207,
-      "file:checksum": "d50110964f191629c795eff70303b20cc21c9c"
+      "file:checksum": "d5011041b260f6a7af63ecb3c8aa2d0e0709ce"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

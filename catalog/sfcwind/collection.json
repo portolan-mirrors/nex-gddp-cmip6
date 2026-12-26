@@ -244,8 +244,8 @@
       "title": "Partition item index (stac-geoparquet)",
       "description": "The 15 partition items of this collection, one row each. Each row's `assets.data.href` is the COG index of that partition.",
       "table:row_count": 15,
-      "file:size": 1102301,
-      "file:checksum": "d5011044f814b2c2a277766b14bce6136f09a1"
+      "file:size": 1102393,
+      "file:checksum": "d501107b7cc13a5452ad37f74a02ecac0941b9"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

@@ -51,7 +51,7 @@
       },
       {
         "value": 10,
-        "label": "2101 (not crossed by 2100)",
+        "label": "2101 (meaning unconfirmed)",
         "color": "#D9D9D9"
       }
     ]

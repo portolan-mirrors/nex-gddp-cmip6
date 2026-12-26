@@ -559,6 +559,8 @@ def part_item(part: Part, spec: dict, index: Path, n_rows: int) -> dict:
     else:
         desc = (f"NASA's monthly {STATS[part.group]} {part.var} COGs under "
                 f"{SCENARIOS[part.scenario]}: {fmt(n_rows)} COGs, one per month, in {unit}. "
+                "NASA describes them as \"monthly aggregations across both models\"; which "
+                "inputs and method produced them is unresolved (see the root AGENTS.md). "
                 "The `data` asset is their stac-geoparquet index.")
     if gaps:
         desc += (f" NASA's bucket lacks {len(gaps)} "
@@ -731,11 +733,12 @@ def crossing_build(cogs: list[dict], updated: str, records: dict) -> tuple[dict,
             "properties": {
                 "title": f"Year of crossing 2 degrees of warming, {SCENARIOS[scen].split(' (')[0]}",
                 "description": (
-                    f"NASA's crossing-year COG for {scen}: in each 0.25 degree cell, the year in "
-                    "which the CMIP6 ensemble's average daily temperature passes the Paris "
-                    "Agreement's 2 degree limit (AWS registry description). Measured values run "
-                    "from 2005 to 2101; NASA does not document the reference period or what 2101 "
-                    "means (most likely: not crossed by 2100)."),
+                    f"NASA's crossing-year COG for {scen}. The AWS registry entry says it "
+                    "\"indicates the number of years until the average daily temperature is "
+                    "expected to pass the 2 degree limit from the Paris Agreement\". The values "
+                    "are calendar years, measured from 2005 to 2101. NASA does not document the "
+                    "reference period, the models used, or what 2101 means (unconfirmed; "
+                    "possibly cells that do not cross by 2100)."),
                 "datetime": None, "start_datetime": "2005-01-01T00:00:00Z",
                 "end_datetime": "2100-12-31T23:59:59Z", "nexgddp:variable": "tas",
                 "nexgddp:scenario": scen, **PROJ,
@@ -798,7 +801,7 @@ def crossing_classes() -> list[dict]:
             label = f"{e[i - 1]} to {e[i] - 1}"
         out.append({"value": i + 1, "name": f"class-{i + 1}", "title": label,
                     "color_hint": hexes[i].lstrip("#")})
-    out.append({"value": len(e) + 1, "name": "class-not-crossed", "title": "2101 (not crossed by 2100)",
+    out.append({"value": len(e) + 1, "name": "class-not-crossed", "title": "2101 (meaning unconfirmed)",
                 "color_hint": "D9D9D9"})
     return out
 
@@ -933,9 +936,9 @@ def crossing_collection(cx: dict, updated: str) -> dict:
         "id": c, "title": "Year of crossing 2 degrees of warming (NEX-GDDP-CMIP6 COG)",
         "description": (
             "NASA's two crossing-year COGs from the NEX-GDDP-CMIP6 COG bucket, one for SSP2-4.5 "
-            "and one for SSP5-8.5: per 0.25 degree cell, the year the ensemble's average daily "
-            "temperature is expected to pass the Paris Agreement's 2 degree limit. The values are "
-            "calendar years from 2005 to 2101. Linked in place. Read the [agent guide](AGENTS.md)."),
+            "and one for SSP5-8.5: per 0.25 degree cell, when the average daily temperature is "
+            "expected to pass the Paris Agreement's 2 degree limit (AWS registry). The values are "
+            "calendar years from 2005 to 2101; the meaning of 2101 is unconfirmed. Linked in place. Read the [agent guide](AGENTS.md)."),
         "keywords": ["climate", "climate projections", "CMIP6", "NEX-GDDP-CMIP6", "warming",
                      "Paris Agreement", "2 degrees", "temperature", "NASA"],
         "license": "CC0-1.0", "providers": providers(c), "contacts": CONTACTS,

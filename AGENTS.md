@@ -100,9 +100,11 @@ it would read 1.6 million COGs.
 - The daily COGs were cut from NetCDF v1.0 (checked: the COG equals v1.0 and
   differs from v1.1 and v2.0 for GFDL-CM4 pr 2015-01-01).
 - Monthly `ensemble-*` COGs: SSPs end in 2099; tas and tasmin SSP5-8.5 lack
-  2096 and 2093; `pr` is mm per month; the ensemble is not the two COG
-  models (measured against their mean).
+  2096 and 2093; `pr` is mm per month; NASA calls them "aggregations across both
+  models", but they do not reproduce from the two models' daily COGs (the
+  check is in the root guide), so their inputs and method are unresolved.
 - Some daily partitions lack a few days (listed per item in `nexgddp:missing`).
-- The crossing COGs hold calendar years 2005 to 2101, not a count of years.
+- The crossing COGs hold calendar years 2005 to 2101, not a count of years;
+  the meaning of 2101 is undocumented, so labels say "meaning unconfirmed".
 - The v1.0 NetCDF attribute `cmip6_license` still says CC-BY-SA 4.0; NASA's
   CC0 statement (September 2022) supersedes it.

@@ -59,7 +59,7 @@ NC_RE = re.compile(
 
 # Decade classes of the crossing-year overviews (tools/make_overview.py
 # classes the pixels, tools/build_catalog.py labels them). 2101 is its own
-# class: not crossed by 2100.
+# class (its meaning is undocumented; possibly not crossed by 2100).
 CROSSING_EDGES = [2020, 2030, 2040, 2050, 2060, 2070, 2080, 2090, 2101]
 
 # Tracked in git, so a build from a clean checkout reproduces the tracked
